@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool, crisp and quick, like a well-made desktop app
    IDEA a metro map: each family of tools is a coloured line, each tool a station on it
@@ -176,6 +176,26 @@ button,input,select{font:inherit;color:inherit}
         <input type="file" id="edimg" accept="image/*" hidden>
       </div>
       <div class="edpages" id="edpages"></div>
+<style>
+.crop{margin-top:18px}
+.cnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.cnav span{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums;min-width:7em;text-align:center}
+.cnav .tb{border-color:var(--line)}
+.cstage{position:relative;max-width:760px;margin:0 auto;overflow:hidden;background:#fff;box-shadow:0 1px 3px rgb(0 0 0/.18),0 6px 20px rgb(0 0 0/.08);user-select:none;touch-action:none}
+.cstage img{display:block;width:100%;pointer-events:none}
+.crect{position:absolute;border:2px solid var(--pri);box-shadow:0 0 0 9999px rgb(10 30 40/.5);cursor:move}
+.crect i{position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--pri);margin:-11px}
+.crect i[data-h=nw]{left:0;top:0;cursor:nwse-resize}.crect i[data-h=ne]{right:0;top:0;margin-right:-11px;cursor:nesw-resize}
+.crect i[data-h=sw]{left:0;bottom:0;margin-bottom:-11px;cursor:nesw-resize}.crect i[data-h=se]{right:0;bottom:0;margin:0 -11px -11px 0;cursor:nwse-resize}
+.stamps{display:flex;flex-wrap:wrap;gap:6px}
+.stp{min-height:42px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600;cursor:pointer}
+.stp:hover{border-color:var(--pri);color:var(--pri)}
+.stp.main{background:var(--pri);border-color:var(--pri);color:var(--on)}
+</style>
+      <div class="crop" id="crop" hidden>
+        <div class="cnav"><button class="tb" id="cprev" aria-label="Previous page">&larr;</button><span id="cpg"></span><button class="tb" id="cnext" aria-label="Next page">&rarr;</button><button class="tb" id="creset">Reset box</button></div>
+        <div class="cstage" id="cstage"><img id="cimg" alt="Page preview"><div class="crect" id="crect"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+      </div>
     </div>
 <style>
 .panel{background:var(--pan);border-radius:14px;padding:20px;display:grid;gap:16px;position:sticky;top:16px}
@@ -226,6 +246,36 @@ button,input,select{font:inherit;color:inherit}
 </div>
 </div>
 
+<style>
+.modal{position:fixed;inset:0;z-index:50;background:rgb(5 20 25/.55);display:grid;place-items:center;padding:16px}
+.mbox{background:var(--bg);color:var(--ink);width:min(560px,100%);max-height:calc(100% - 16px);overflow:auto;border-radius:16px;padding:20px;display:grid;gap:14px;box-shadow:0 20px 60px rgb(0 0 0/.35)}
+.mhead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mhead h3{margin:0;font-size:22px;font-weight:800}
+.saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.sv{position:relative;display:grid;place-items:center;height:76px;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;padding:8px}
+.sv:hover{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri)}
+.sv img{max-width:100%;max-height:100%}
+.sv .x{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#fff;color:#333;font-size:15px;line-height:1;cursor:pointer}
+.mtabs{display:flex;gap:6px}
+#sigpad{display:block;width:100%;height:190px;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:none;cursor:crosshair}
+.sigline{position:relative}.sigline::after{content:"";position:absolute;left:24px;right:24px;bottom:42px;border-bottom:1.5px dashed #c4d3d8;pointer-events:none}
+#sigtxt{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.sigprev{height:110px;display:grid;place-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;font:600 54px "Dancing Script",cursive;overflow:hidden;white-space:nowrap;padding:0 12px}
+.mrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.mrow .tg{gap:6px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.btn.main{background:var(--pri);border-color:var(--pri);color:var(--on)}
+</style>
+<div class="modal" id="sigm" hidden role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="mbox">
+  <div class="mhead"><h3 id="sigt">Your signature</h3><button class="ib" id="sigx" aria-label="Close">&times;</button></div>
+  <div id="sigsaved" hidden><p class="note" style="margin:0 0 8px">Tap a saved signature to place it.</p><div class="saved" id="savedlist"></div></div>
+  <div class="mtabs"><button class="tb" data-mt="draw" aria-pressed="true">Draw</button><button class="tb" data-mt="type" aria-pressed="false">Type</button></div>
+  <div id="mdraw" class="sigline"><canvas id="sigpad" aria-label="Signature pad"></canvas></div>
+  <div id="mtype" hidden><input id="sigtxt" type="text" placeholder="Type your name" autocomplete="name"><div class="sigprev" id="sigprev" style="margin-top:8px"></div></div>
+  <div class="mrow"><div class="tg" id="sigcols"><button class="sw" data-k="#14110f" style="background:#14110f" aria-label="Black ink" aria-pressed="true"></button><button class="sw" data-k="#1d3fbf" style="background:#1d3fbf" aria-label="Blue ink" aria-pressed="false"></button><button class="sw" data-k="#136b7f" style="background:#136b7f" aria-label="Teal ink" aria-pressed="false"></button></div><button class="btn" id="sigclr">Clear</button></div>
+  <label class="chk"><input type="checkbox" id="sigkeep" checked> Remember this signature on this device</label>
+  <div class="mrow"><span></span><button class="btn main" id="sigok">Use signature</button></div>
+</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
@@ -239,6 +289,7 @@ const tick=()=>new Promise(r=>setTimeout(r));
 const doc='<path d="M6 3h8l4 4v14H6z"/>';
 const I=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
 const PDF='application/pdf,.pdf';
+const isEd=id=>id==='edit'||id==='sign';
 const seg=(name,items,def)=>`<div class="seg" role="radiogroup">${items.map(([v,l])=>`<label><input type="radio" name="${name}" value="${v}"${v===def?' checked':''}><span>${l}</span></label>`).join('')}</div>`;
 const POS=[['bc','Bottom centre'],['br','Bottom right'],['bl','Bottom left'],['tc','Top centre'],['tr','Top right'],['tl','Top left']];
 
@@ -247,6 +298,10 @@ const T={
   opts:'<p class="note">Add two or more PDFs. Use the arrows to change their order.</p>'},
  edit:{n:'Edit PDF',d:'Add text, signatures, highlights, boxes and images, or white out parts of a page.',acc:PDF,go:'Save edited PDF',ic:I(doc+'<path d="M9 17l1-3 6-6 2 2-6 6z"/>'),
   opts:'<p class="note">Existing text in a PDF cannot be retyped directly. To change a word, cover it with Whiteout, then add new Text on top. Double-click a text box to edit it, and drag the corner dot to resize.</p>'},
+ sign:{n:'Fill & sign',d:'Sign documents with a saved signature, and add the date, ticks or text.',acc:PDF,go:'Save signed PDF',ic:I(doc+'<path d="M8 17c1.5-3 2.5-3 3-1.5s1.5 1.5 2.5-.5 2-2 3.5-.5"/>'),
+  opts:`<div class="opt"><span class="lab">Add to the page</span><div class="stamps"><button class="stp main" data-s="sig">Signature</button><button class="stp" data-s="date">Today's date</button><button class="stp" data-s="tick">Tick &#10003;</button><button class="stp" data-s="cross">Cross &#10007;</button><button class="stp" data-s="text">Text</button></div></div><p class="note">Pick an item, then tap the page where it goes. Drag to move it and use the corner dot to resize. Signatures you save stay on this device only.</p>`},
+ crop:{n:'Crop PDF',d:'Trim the margins off every page, or off a single page.',acc:PDF,go:'Crop PDF',ic:I('<path d="M6 2v16h16M2 6h16v16"/>'),
+  opts:`<div class="opt"><span class="lab">Apply crop to</span>${seg('cwhich',[['all','All pages'],['one','This page only']],'all')}</div><p class="note" id="csize"></p><p class="note">Drag the corners of the box on the page. Use the arrows to check other pages.</p>`},
  split:{n:'Split PDF',d:'Pull out page ranges as new files, or give every page its own file.',acc:PDF,go:'Split PDF',ic:I('<path d="M4 3h7v18H4zM15 3h5v18h-5zM13 2v20" stroke-dasharray="2 2"/>'),
   opts:`<div class="opt"><span class="lab">Mode</span>${seg('mode',[['ranges','Ranges to files'],['extract','Extract into one'],['every','Every page']],'ranges')}</div>
   <div class="opt" id="rangeBox"><label for="ranges">Pages</label><input type="text" id="ranges" name="ranges" value="1-2, 3-end" autocomplete="off"><p class="note">Separate ranges with commas, for example 1-3, 5, 8-end.</p></div>`},
@@ -278,7 +333,7 @@ const T={
 };
 
 const NC={'--g1':'#4bc6e2','--g2':'#a1dcf5','--g3':'#e6f4f7'};
-const G=[['Organize','--g1',['merge','split','organize','rotate']],['Edit & annotate','--g2',['edit','numbers','watermark']],['Convert & compress','--g3',['compress','img2pdf','pdf2img']]];
+const G=[['Organize','--g1',['merge','split','organize','rotate','crop']],['Edit & sign','--g2',['edit','sign','numbers','watermark']],['Convert & compress','--g3',['compress','img2pdf','pdf2img']]];
 const gOf=k=>G.find(g=>g[2].includes(k))[1];
 $('#grid').innerHTML=G.map(([n,c,ks])=>`<section class="grp" style="--c:var(${c})"><div class="gl"><h2>${n}</h2><i></i><b>${ks.length} tools</b></div><div class="cards">${ks.map(k=>`<a class="tool" href="#${k}"><span class="ic">${T[k].ic}</span><b>${T[k].n}</b><span>${T[k].d}</span></a>`).join('')}</div></section>`).join('');
 $('#nav').innerHTML=G.map(([n,c,ks])=>`<div class="ng" style="--n:${NC[c]}"><p class="nh">${n}</p>${ks.map(k=>`<a class="nl" href="#${k}" data-k="${k}">${T[k].n}</a>`).join('')}</div>`).join('');
@@ -297,7 +352,7 @@ const opt=n=>{const r=document.querySelector(`#opts [name="${n}"]:checked`);if(r
 
 function route(){
   const id=location.hash.slice(1);
-  navMark(id);if(!T[id]){cur=null;clearEditor();$('#home').hidden=false;$('#work').hidden=true;document.title='Pagewise PDF Tools';return}
+  navMark(id);if(!T[id]){cur=null;clearEditor();clearCrop();$('#home').hidden=false;$('#work').hidden=true;document.title='Pagewise PDF Tools';return}
   cur=id;const t=T[id];files=[];pages=[];pjDoc=null;clearThumbs();results=[];
   $('#home').hidden=true;$('#work').hidden=false;{const c=gOf(id),w=$('#work');w.style.setProperty('--pri',`var(${c})`);w.style.setProperty('--tint',`color-mix(in srgb,var(${c}) 12%,var(--bg))`)}
   $('#wicon').innerHTML=t.ic;$('#wtitle').textContent=t.n;$('#wdesc').textContent=t.d;
@@ -305,7 +360,7 @@ function route(){
   $('#pick').textContent=t.multi?'Choose files':'Choose a file';
   $('#acc').textContent=t.acc==='image/*'?'JPG, PNG, WebP or GIF images':(t.multi?'PDF files':'One PDF file');
   $('#opts').innerHTML=t.opts||'';run.textContent=t.go;
-  $('#orgHint').hidden=id!=='organize';$('#edbar').hidden=id!=='edit';clearEditor();
+  $('#orgHint').hidden=id!=='organize';$('#edbar').hidden=!isEd(id);$('#crop').hidden=id!=='crop';clearEditor();clearCrop();$('#sigm').hidden=true;
   if(id==='split')$('#opts').addEventListener('change',syncSplit),syncSplit();
   say('');prog(null);$('#results').innerHTML='';draw();
   document.title=t.n+' · Pagewise';scrollTo(0,0);
@@ -325,7 +380,8 @@ async function addFiles(list){
     draw();
   }
   if(cur==='organize'&&files[0]&&!files[0].bad)loadThumbs(files[0].f);
-  if(cur==='edit'&&files[0]&&!files[0].bad)loadEditor(files[0].f);
+  if(isEd(cur)&&files[0]&&!files[0].bad)loadEditor(files[0].f);
+  if(cur==='crop'&&files[0]&&!files[0].bad)loadCrop(files[0].f);
 }
 inp.addEventListener('change',()=>{addFiles(inp.files);inp.value=''});
 ['dragenter','dragover'].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add('on')}));
@@ -335,12 +391,12 @@ drop.addEventListener('drop',ev=>addFiles(ev.dataTransfer.files));
 function draw(){
   const t=T[cur];if(!t)return;
   $('#list').innerHTML=files.map((x,i)=>`<li><span class="n">${i+1}</span><div><div class="nm">${esc(x.f.name)}</div><div class="meta${x.bad?' bad':''}">${esc(kb(x.f.size))}${x.info?' · '+esc(x.info):''}</div></div><div class="acts">${t.multi?`<button class="ib" data-a="up" data-i="${i}" aria-label="Move up"${i?'':' disabled'}>&uarr;</button><button class="ib" data-a="dn" data-i="${i}" aria-label="Move down"${i<files.length-1?'':' disabled'}>&darr;</button>`:''}<button class="ib" data-a="rm" data-i="${i}" aria-label="Remove">&times;</button></div></li>`).join('');
-  const ok=files.filter(x=>!x.bad).length>=(t.min||1)&&!files.some(x=>x.bad)&&(cur!=='organize'||pages.length)&&(cur!=='edit'||ED.pages.length);
+  const ok=files.filter(x=>!x.bad).length>=(t.min||1)&&!files.some(x=>x.bad)&&(cur!=='organize'||pages.length)&&(!isEd(cur)||ED.pages.length)&&(cur!=='crop'||CR.n);
   run.disabled=!ok;
 }
 $('#list').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a;
-  if(a==='rm'){files.splice(i,1);if(cur==='organize'){pages=[];clearThumbs();renderPages()}if(cur==='edit')clearEditor()}
+  if(a==='rm'){files.splice(i,1);if(cur==='organize'){pages=[];clearThumbs();renderPages()}if(isEd(cur))clearEditor();if(cur==='crop')clearCrop()}
   if(a==='up'&&i>0)[files[i-1],files[i]]=[files[i],files[i-1]];
   if(a==='dn'&&i<files.length-1)[files[i+1],files[i]]=[files[i],files[i+1]];
   draw();
@@ -418,7 +474,7 @@ function parseRanges(s,n){
 const ED={pages:[],items:[],sel:null,tool:'select',c:'#14110f',fs:16,sw:3,serif:false,b:false,hist:[],imgs:{},active:0,drag:null,ta:null};
 const SANS="Inter, 'Segoe UI', Tahoma, Arial, sans-serif",SERIF="Georgia, 'Times New Roman', serif";
 const fam=it=>it.serif?SERIF:SANS;
-const EDT=[['select','Select',I('<path d="M5 3l14 8-6 1.5L10 19z"/>')],['text','Text',I('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>')],['draw','Draw / sign',I('<path d="M3 17c3-6 5-6 6-3s3 3 5-1 4-5 7-2"/>')],['hl','Highlight',I('<path d="M4 20h16M7 15l8-8 3 3-8 8H7z"/>')],['white','Whiteout',I('<rect x="4" y="7" width="16" height="10" rx="1"/><path d="M8 12h8" opacity=".3"/>')],['box','Box',I('<rect x="4" y="5" width="16" height="14" rx="1"/>')],['img','Image',I('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>')]];
+const EDT=[['select','Select',I('<path d="M5 3l14 8-6 1.5L10 19z"/>')],['text','Text',I('<path d="M5 6V4h14v2M12 4v16M9 20h6"/>')],['sig','Signature',I('<path d="M3 17c3-6 5-6 6-3s3 3 5-1 4-5 7-2M3 21h18"/>')],['draw','Draw',I('<path d="M3 17c3-6 5-6 6-3s3 3 5-1 4-5 7-2"/>')],['hl','Highlight',I('<path d="M4 20h16M7 15l8-8 3 3-8 8H7z"/>')],['white','Whiteout',I('<rect x="4" y="7" width="16" height="10" rx="1"/><path d="M8 12h8" opacity=".3"/>')],['box','Box',I('<rect x="4" y="5" width="16" height="14" rx="1"/>')],['img','Image',I('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>')]];
 const COLS=['#231f20','#136b7f','#1d4ed8','#c0392b','#ffffff'];
 const edHost=$('#edpages'),edSize=$('#edsize');
 $('#edtools').innerHTML=EDT.map(([k,l,ic])=>`<button class="tb" data-t="${k}" aria-pressed="${k==='select'}" title="${l}">${ic}<span class="lb">${l}</span></button>`).join('');
@@ -429,7 +485,7 @@ function snap(){ED.hist.push(JSON.stringify(ED.items));if(ED.hist.length>60)ED.h
 function clearEditor(){
   if(ED.ta)ED.ta.remove();
   Object.values(ED.imgs).forEach(m=>URL.revokeObjectURL(m.u));
-  Object.assign(ED,{pages:[],items:[],sel:null,hist:[],imgs:{},active:0,drag:null,ta:null});
+  Object.assign(ED,{pages:[],items:[],sel:null,hist:[],imgs:{},active:0,drag:null,ta:null,place:null});if(ED.tool==='place')ED.tool='select';
   edHost.innerHTML='';$('#edundo').disabled=true;syncBar();
 }
 async function loadEditor(f){
@@ -482,10 +538,11 @@ function syncBar(){
   $('#eddel').disabled=!it;
   document.querySelectorAll('#edtools .tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ED.tool));
   document.querySelectorAll('#edcols .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(it&&it.c||ED.c)));
-  edHost.className='edpages'+(['draw','hl','white','box'].includes(ED.tool)?' drawing':'')+(ED.tool==='text'?' t-text':'');
+  edHost.className='edpages'+(['draw','hl','white','box','place'].includes(ED.tool)?' drawing':'')+(ED.tool==='text'?' t-text':'');
 }
 function setTool(t){
   if(t==='img'){$('#edimg').click();return}
+  if(t==='sig'){openSig();return}
   ED.tool=t;if(t!=='select'){ED.sel=null}paintAll();
 }
 $('#edtools').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b)setTool(b.dataset.t)});
@@ -500,7 +557,7 @@ $('#eddel').addEventListener('click',delSel);
 function undo(){if(!ED.hist.length)return;if(ED.ta)ED.ta.remove(),ED.ta=null;ED.items=JSON.parse(ED.hist.pop());if(!selIt())ED.sel=null;$('#edundo').disabled=!ED.hist.length;paintAll()}
 $('#edundo').addEventListener('click',undo);
 addEventListener('keydown',e=>{
-  if(cur!=='edit'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
+  if(!isEd(cur)||!$('#sigm').hidden||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
   if((e.key==='Delete'||e.key==='Backspace')&&ED.sel){e.preventDefault();delSel()}
   else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}
   else if(e.key==='Escape'){ED.sel=null;paintAll()}
@@ -511,6 +568,7 @@ edHost.addEventListener('pointerdown',e=>{
   const svg=e.target.closest('svg[data-p]');if(!svg||e.button>0)return;
   const p=+svg.dataset.p,pt=toPt(svg,e),g=e.target.closest('[data-id]'),hit=g&&findIt(g.dataset.id);ED.active=p;
   let d=null;
+  if(ED.tool==='place'&&ED.place){placeAt(p,pt);e.preventDefault();return}
   if(e.target.classList.contains('hdl')&&selIt()){const it=selIt();snap();d={m:'size',it,o:JSON.parse(JSON.stringify(it)),b:bbox(it)}}
   else if(ED.tool==='select'||(ED.tool==='text'&&hit&&hit.t==='text')){
     if(hit){if(ED.sel===hit.id&&hit.t==='text'&&e.detail>1){editText(hit);return}ED.sel=hit.id;snap();d={m:'move',it:hit,o:JSON.parse(JSON.stringify(hit))};if(ED.tool==='text'){ED.tool='select'}}
@@ -577,6 +635,109 @@ function textPng(it){
 }
 const rgbOf=h=>PDFLib.rgb(parseInt(h.slice(1,3),16)/255,parseInt(h.slice(3,5),16)/255,parseInt(h.slice(5,7),16)/255);
 
+/* ---------- Fill & sign ---------- */
+let SIGS=[],sessionSigs=[];
+try{SIGS=JSON.parse(localStorage.getItem('pagewise.sigs')||'[]').filter(x=>x&&/^data:image\/png;base64,/.test(x.url))}catch(e){SIGS=[]}
+function keepSigs(){try{localStorage.setItem('pagewise.sigs',JSON.stringify(SIGS))}catch(e){}}
+const allSigs=()=>[...SIGS,...sessionSigs];
+function dataToBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:'image/png'})}
+const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
+function startPlace(pl,msg){if(!ED.pages.length){say('Open a PDF first.','err');return}if(ED.ta)ED.ta.blur();ED.place=pl;ED.tool='place';ED.sel=null;paintAll();say(msg)}
+function stampClick(e){
+  const b=e.target.closest('.stp');if(!b)return;const k=b.dataset.s;
+  if(k==='sig')openSig();
+  else if(k==='text')setTool('text');
+  else startPlace({k:'text',text:k==='date'?today():k==='tick'?'✓':'✗',fs:k==='date'?13:22},'Tap the page where it should go.');
+}
+$('#opts').addEventListener('click',e=>{if(cur==='sign')stampClick(e)});
+function placeAt(p,pt){
+  const pl=ED.place,pg=ED.pages[p];let it;snap();
+  if(pl.k==='sig'){
+    if(!ED.imgs[pl.s.id]){const bl=dataToBlob(pl.s.url);ED.imgs[pl.s.id]={blob:bl,u:URL.createObjectURL(bl),type:'image/png'}}
+    const w=Math.min(150,pg.W*.4),h=w*pl.s.h/pl.s.w;it={id:uid(),p,t:'img',src:pl.s.id,x:pt[0]-w/2,y:pt[1]-h/2,w,h};
+  }else{const fs=pl.fs;it={id:uid(),p,t:'text',x:pt[0]-fs*.3,y:pt[1]-fs*.6,text:pl.text,fs,c:ED.c==='#ffffff'?'#231f20':ED.c,serif:false,b:pl.text.length<2}}
+  ED.items.push(it);ED.sel=it.id;ED.tool='select';ED.place=null;paintAll();say('Placed. Drag it to adjust, or pick another item.');
+}
+const sigm=$('#sigm'),pad=$('#sigpad');let pctx=null,pdraw=false,pb=null,plast=null,pink='#14110f',mtab='draw';
+function padInit(){const r=pad.getBoundingClientRect(),d=devicePixelRatio||1;pad.width=Math.max(1,Math.round(r.width*d));pad.height=Math.max(1,Math.round(r.height*d));pctx=pad.getContext('2d');pctx.setTransform(d,0,0,d,0,0);pctx.lineCap='round';pctx.lineJoin='round';pctx.lineWidth=2.8;pb=null}
+const pp=e=>{const r=pad.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+const grow=p=>{pb=pb?[Math.min(pb[0],p[0]),Math.min(pb[1],p[1]),Math.max(pb[2],p[0]),Math.max(pb[3],p[1])]:[p[0],p[1],p[0],p[1]]};
+pad.addEventListener('pointerdown',e=>{pdraw=true;pad.setPointerCapture(e.pointerId);const p=pp(e);plast=p;pctx.fillStyle=pctx.strokeStyle=pink;pctx.beginPath();pctx.arc(p[0],p[1],1.4,0,7);pctx.fill();grow(p);e.preventDefault()});
+pad.addEventListener('pointermove',e=>{if(!pdraw)return;const p=pp(e);pctx.beginPath();pctx.moveTo(plast[0],plast[1]);pctx.lineTo(p[0],p[1]);pctx.stroke();plast=p;grow(p)});
+['pointerup','pointercancel'].forEach(t=>pad.addEventListener(t,()=>{pdraw=false}));
+function renderSaved(){
+  const L=allSigs();$('#sigsaved').hidden=!L.length;
+  $('#savedlist').innerHTML=L.map(x=>`<div class="sv" role="button" tabindex="0" data-id="${esc(x.id)}" aria-label="Use this signature"><img src="${esc(x.url)}" alt=""><button class="x" data-del="${esc(x.id)}" aria-label="Delete signature">&times;</button></div>`).join('');
+}
+function setTab(t){mtab=t;document.querySelectorAll('[data-mt]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mt===t));$('#mdraw').hidden=t!=='draw';$('#mtype').hidden=t!=='type';if(t==='draw')requestAnimationFrame(padInit);else $('#sigtxt').focus()}
+function openSig(){if(!ED.pages.length){say('Open a PDF first.','err');return}sigm.hidden=false;renderSaved();setTab(mtab);$('#sigprev').style.color=pink;$('#sigx').focus()}
+function closeSig(){sigm.hidden=true}
+$('#sigx').addEventListener('click',closeSig);
+sigm.addEventListener('click',e=>{if(e.target===sigm)closeSig()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sigm.hidden){e.stopPropagation();closeSig()}},true);
+document.querySelectorAll('[data-mt]').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.mt)));
+$('#sigclr').addEventListener('click',()=>{if(mtab==='draw')padInit();else{$('#sigtxt').value='';$('#sigprev').textContent=''}});
+$('#sigtxt').addEventListener('input',()=>{$('#sigprev').textContent=$('#sigtxt').value});
+$('#sigcols').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;pink=b.dataset.k;
+  document.querySelectorAll('#sigcols .sw').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#sigprev').style.color=pink;
+  if(pctx&&pb){pctx.save();pctx.setTransform(1,0,0,1,0,0);pctx.globalCompositeOperation='source-in';pctx.fillStyle=pink;pctx.fillRect(0,0,pad.width,pad.height);pctx.restore()}});
+$('#savedlist').addEventListener('click',e=>{
+  const del=e.target.closest('[data-del]');
+  if(del){const id=del.dataset.del;SIGS=SIGS.filter(x=>x.id!==id);sessionSigs=sessionSigs.filter(x=>x.id!==id);keepSigs();renderSaved();return}
+  const sv=e.target.closest('.sv');if(!sv)return;const s=allSigs().find(x=>x.id===sv.dataset.id);
+  if(s){closeSig();startPlace({k:'sig',s},'Tap the page where your signature should go.')}
+});
+$('#savedlist').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('sv'))e.target.click()});
+$('#sigok').addEventListener('click',async()=>{
+  let c;
+  if(mtab==='draw'){
+    if(!pb){say('Draw your signature in the box first.','err');return}
+    const d=devicePixelRatio||1,m=6,x=Math.max(0,(pb[0]-m)*d),y=Math.max(0,(pb[1]-m)*d),w=Math.min(pad.width-x,(pb[2]-pb[0]+2*m)*d),h=Math.min(pad.height-y,(pb[3]-pb[1]+2*m)*d);
+    c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));c.getContext('2d').drawImage(pad,x,y,w,h,0,0,c.width,c.height);
+  }else{
+    const t=$('#sigtxt').value.trim();if(!t){$('#sigtxt').focus();return}
+    const F='600 110px "Dancing Script", cursive';try{await document.fonts.load(F)}catch(e){}
+    c=document.createElement('canvas');const g=c.getContext('2d');g.font=F;const tw=Math.ceil(g.measureText(t).width);
+    c.width=tw+40;c.height=160;g.font=F;g.fillStyle=pink;g.fillText(t,20,115);
+  }
+  const s={id:'s'+uid(),url:c.toDataURL('image/png'),w:c.width,h:c.height};
+  if($('#sigkeep').checked){SIGS.unshift(s);SIGS=SIGS.slice(0,6);keepSigs()}else sessionSigs.unshift(s);
+  closeSig();startPlace({k:'sig',s},'Tap the page where your signature should go.');
+});
+
+/* ---------- Crop ---------- */
+const CR={n:0,i:0,imgs:[],dims:[],r:{l:.05,t:.05,r:.95,b:.95},drag:null};
+function clearCrop(){CR.imgs.forEach(u=>u&&URL.revokeObjectURL(u));Object.assign(CR,{n:0,i:0,imgs:[],dims:[],r:{l:.05,t:.05,r:.95,b:.95},drag:null});$('#cimg').removeAttribute('src');$('#cpg').textContent='';syncCrop()}
+async function loadCrop(f){
+  clearCrop();say('Reading pages…');
+  try{const pj=await openJs(f);CR.pj=pj;CR.n=pj.numPages;await showCrop(0);say(CR.n+(CR.n===1?' page':' pages')+' ready. Drag the corners of the box.');draw()}
+  catch(e){say('Could not read this PDF: '+e.message,'err')}
+}
+async function showCrop(i){
+  CR.i=Math.max(0,Math.min(CR.n-1,i));
+  if(!CR.imgs[CR.i]){const p=await CR.pj.getPage(CR.i+1),v=p.getViewport({scale:1}),{c}=await render(CR.pj,CR.i+1,Math.min(2.2,1500/v.width));CR.dims[CR.i]=[v.width,v.height];CR.imgs[CR.i]=URL.createObjectURL(await toBlob(c,'image/jpeg',.85));c.width=0}
+  {const d=CR.dims[CR.i];$('#cstage').style.width=`min(100%, calc(78vh * ${(d[0]/d[1]).toFixed(4)}))`}
+  $('#cimg').src=CR.imgs[CR.i];$('#cpg').textContent=`Page ${CR.i+1} of ${CR.n}`;
+  $('#cprev').disabled=CR.i===0;$('#cnext').disabled=CR.i>=CR.n-1;syncCrop();
+}
+function syncCrop(){
+  const r=CR.r,e=$('#crect');Object.assign(e.style,{left:r.l*100+'%',top:r.t*100+'%',width:(r.r-r.l)*100+'%',height:(r.b-r.t)*100+'%'});
+  const cs=$('#csize'),d=CR.dims[CR.i];if(cs)cs.textContent=d?`Cropped page: ${Math.round((r.r-r.l)*d[0]*.3528)} × ${Math.round((r.b-r.t)*d[1]*.3528)} mm (was ${Math.round(d[0]*.3528)} × ${Math.round(d[1]*.3528)} mm)`:'';
+}
+$('#cprev').addEventListener('click',()=>showCrop(CR.i-1));$('#cnext').addEventListener('click',()=>showCrop(CR.i+1));
+$('#creset').addEventListener('click',()=>{CR.r={l:.05,t:.05,r:.95,b:.95};syncCrop()});
+$('#cstage').addEventListener('pointerdown',e=>{
+  if(!CR.n)return;const st=$('#cstage').getBoundingClientRect(),h=e.target.dataset.h||(e.target.closest('#crect')?'move':null);if(!h)return;
+  CR.drag={h,st,x:e.clientX,y:e.clientY,o:{...CR.r}};$('#cstage').setPointerCapture(e.pointerId);e.preventDefault();
+});
+$('#cstage').addEventListener('pointermove',e=>{
+  const d=CR.drag;if(!d)return;const dx=(e.clientX-d.x)/d.st.width,dy=(e.clientY-d.y)/d.st.height,o=d.o,r={...o},M=.05,cl=v=>Math.max(0,Math.min(1,v));
+  if(d.h==='move'){const w=o.r-o.l,hh=o.b-o.t;r.l=cl(Math.min(1-w,o.l+dx));r.r=r.l+w;r.t=cl(Math.min(1-hh,o.t+dy));r.b=r.t+hh}
+  else{if(d.h.includes('w'))r.l=cl(Math.min(o.l+dx,o.r-M));if(d.h.includes('e'))r.r=cl(Math.max(o.r+dx,o.l+M));if(d.h.includes('n'))r.t=cl(Math.min(o.t+dy,o.b-M));if(d.h.includes('s'))r.b=cl(Math.max(o.b+dy,o.t+M))}
+  CR.r=r;syncCrop();
+});
+['pointerup','pointercancel'].forEach(t=>$('#cstage').addEventListener(t,()=>{CR.drag=null}));
+
 async function subset(src,idx){const o=await PDFLib.PDFDocument.create();(await o.copyPages(src,idx)).forEach(p=>o.addPage(p));return o.save()}
 
 const H={
@@ -607,6 +768,17 @@ const H={
    prog(++k/ED.items.length);
   }
   return [{name:base(files[0].f.name)+'_edited.pdf',data:await s.save()}];
+ },
+ async sign(){return H.edit()},
+ async crop(){
+  const s=await openLib(files[0].f),ps=s.getPages(),r=CR.r,which=opt('cwhich');
+  ps.forEach((p,k)=>{
+   if(which==='one'&&k!==CR.i)return;
+   const {W,H:PH,map}=frame(p),a=map(r.l*W,(1-r.b)*PH),b=map(r.r*W,(1-r.t)*PH);
+   const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]);
+   p.setMediaBox(x,y,w,h);p.setCropBox(x,y,w,h);
+  });
+  return [{name:base(files[0].f.name)+'_cropped.pdf',data:await s.save()}];
  },
  async merge(){
   const o=await PDFLib.PDFDocument.create();

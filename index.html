@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;600;800&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool, crisp and quick, like a well-made desktop app
    IDEA a metro map: each family of tools is a coloured line, each tool a station on it
@@ -22,11 +22,11 @@
    COLOUR BEAM brand: white ground, deep teal sidebar #0b4452 with a cyan glow, lines deep teal #136b7f, cyan #0e8fb0, charcoal #3d4a52; night #0b1417
    TYPE Figtree 800 display + Figtree text
    LAYOUT dark tool sidebar left, workspace right; on phones the sidebar becomes a scrolling row of tools */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1417);--ink:light-dark(#231f20,#e8f2f4);--mute:light-dark(#566870,#97adb4);--pan:light-dark(#f1f7f9,#122027);--line:light-dark(#d8e6ea,#21363e);--g1:light-dark(#136b7f,#4fc1d9);--g2:light-dark(#0e8fb0,#8ad8ef);--g3:light-dark(#3d4a52,#b9c6cd);--pri:var(--g1);--on:light-dark(#fff,#0b1417);--tint:light-dark(#e3f1f4,#10303a);--err:light-dark(#b3261e,#ff8a80);--ok:light-dark(#0f7a5a,#5fd3a6);--side:#0b4452}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1417);--ink:light-dark(#231f20,#e8f2f4);--mute:light-dark(#566870,#97adb4);--pan:light-dark(#f1f7f9,#122027);--line:light-dark(#d8e6ea,#21363e);--g1:light-dark(#136b7f,#4fc1d9);--g2:light-dark(#0e8fb0,#8ad8ef);--g3:light-dark(#3d4a52,#b9c6cd);--pri:var(--g1);--on:light-dark(#fff,#0b1417);--tint:light-dark(#e3f1f4,#10303a);--err:light-dark(#b3261e,#ff8a80);--ok:light-dark(#0f7a5a,#5fd3a6);--g4:light-dark(#0b6b5a,#6fd3bf);--side:#0b4452}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,"Noto Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2{font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 .band{padding-block:clamp(24px,3.5vw,48px);padding-inline:clamp(16px,4vw,48px)}
 .wrap{max-width:1180px;margin:0 auto}
@@ -39,16 +39,20 @@ button,input,select{font:inherit;color:inherit}
 <body>
 <style>
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
-.side{padding-top:max(22px,env(safe-area-inset-top))!important;background:radial-gradient(120% 50% at 100% 0,rgb(75 198 226/.45),transparent 70%),linear-gradient(180deg,#0f5a6c,#0a3640);border-right:1px solid #0a3640;color:#e6f4f7;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:22px}
+.side{padding-top:max(22px,env(safe-area-inset-top))!important;background:radial-gradient(120% 50% at 100% 0,rgb(75 198 226/.45),transparent 70%),linear-gradient(180deg,#0f5a6c,#0a3640);border-inline-end:1px solid #0a3640;color:#e6f4f7;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:#fff;text-decoration:none;padding:0 8px;letter-spacing:-.01em}
 .brand svg{width:32px;height:32px;flex:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lang{flex:none;min-height:36px;padding:0 6px;border-radius:8px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;font-size:14px;cursor:pointer}
+.lang option{color:#111}
+@media(max-width:860px){.top{padding-inline-end:12px}}
 #nav{display:grid;gap:20px}
 .ng{display:grid;gap:2px}
 .nh{display:flex;align-items:center;gap:10px;margin:0 0 6px;padding:0 8px;font-size:13px;font-weight:600;color:#a1dcf5}
 .nh::before{content:"";width:22px;height:5px;border-radius:3px;background:var(--n)}
-.nl{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding:0 10px 0 36px;border-radius:8px;color:#dcedf1;text-decoration:none;font-size:15px;font-weight:500}
-.nl::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:3px;background:var(--n);opacity:.6}
-.nl::after{content:"";position:absolute;left:12px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#0d4e5e;border:3px solid var(--n);box-sizing:border-box}
+.nl{position:relative;display:flex;align-items:center;gap:12px;min-height:42px;padding-block:0;padding-inline:36px 10px;border-radius:8px;color:#dcedf1;text-decoration:none;font-size:15px;font-weight:500}
+.nl::before{content:"";position:absolute;inset-inline-start:16px;top:0;bottom:0;width:3px;background:var(--n);opacity:.6}
+.nl::after{content:"";position:absolute;inset-inline-start:12px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:#0d4e5e;border:3px solid var(--n);box-sizing:border-box}
 .ng .nl:first-of-type::before{top:50%}.ng .nl:last-child::before{bottom:50%}
 .nl:hover{background:rgb(255 255 255/.08);color:#fff}
 .nl[aria-current=page]{background:rgb(255 255 255/.16);color:#fff;font-weight:700}
@@ -65,13 +69,13 @@ button,input,select{font:inherit;color:inherit}
 .brand{padding:0 16px;font-size:19px}
 #nav{display:flex;overflow-x:auto;gap:4px;padding-bottom:2px;padding:0 12px;scrollbar-width:none}
 .ng{display:flex;gap:4px;flex:none}.nh{display:none}
-.nl{flex:none;padding:0 14px 0 30px;background:rgb(255 255 255/.08);min-height:40px}
-.nl::before{display:none}.nl::after{left:11px}
+.nl{flex:none;padding-block:0;padding-inline:30px 14px;background:rgb(255 255 255/.08);min-height:40px}
+.nl::before{display:none}.nl::after{inset-inline-start:11px}
 .sfoot{display:none}}
 </style>
 <div class="shell">
 <nav class="side" aria-label="Tools">
-  <a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="18" height="23" rx="3" fill="#4bc6e2"/><rect x="4" y="7" width="18" height="23" rx="3" fill="#fff"/><path d="M8.5 15h9M8.5 19.5h9M8.5 24h5" stroke="#136b7f" stroke-width="2.4" stroke-linecap="round"/></svg>Pagewise</a>
+  <div class="top"><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="18" height="23" rx="3" fill="#4bc6e2"/><rect x="4" y="7" width="18" height="23" rx="3" fill="#fff"/><path d="M8.5 15h9M8.5 19.5h9M8.5 24h5" stroke="#136b7f" stroke-width="2.4" stroke-linecap="round"/></svg>Pagewise</a><select class="lang" id="lang" aria-label="Language" translate="no"><option value="en">EN</option><option value="ar">عربي</option><option value="fr">FR</option></select></div>
   <div id="nav"></div>
   <div class="sfoot"><span class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Files are processed on this device and never uploaded.</span><button class="inst" id="inst" hidden>Install as desktop app</button></div>
 </nav>
@@ -96,11 +100,28 @@ button,input,select{font:inherit;color:inherit}
 <section class="band home" id="home"><div class="wrap">
   <h1>What do you need to do with your PDF?</h1>
   <p class="lead">Pick a tool. Everything runs on this device, so your files stay private and nothing waits on an upload.</p>
+<style>
+.hdrop{display:flex;align-items:center;gap:18px;padding:22px 24px;margin-bottom:34px;border:2px dashed color-mix(in srgb,var(--g1) 45%,var(--line));border-radius:16px;background:var(--pan);cursor:pointer;transition:border-color .15s,background .15s}
+.hdrop:hover,.hdrop.on{border-color:var(--g1);background:var(--tint)}
+.hdrop .hic{width:54px;height:54px;flex:none;border-radius:50%;background:var(--g1);color:#fff;display:grid;place-items:center}
+.hdrop .hic svg{width:28px;height:28px}
+.hdrop b{display:block;font-size:19px;font-weight:800}
+.hdrop small{color:var(--mute);font-size:14px}
+.sugg{margin:-18px 0 34px;padding:18px;border-radius:16px;background:var(--tint)}
+.sugg p{margin:0 0 12px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;font-size:14px;cursor:pointer}
+.chip:hover{border-color:var(--g1);color:var(--g1)}
+.chip.main{background:var(--g1);border-color:var(--g1);color:#fff}
+</style>
+  <label class="hdrop" id="hdrop"><input type="file" id="hinp" multiple hidden accept="application/pdf,.pdf,image/*"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></span><span><b>Drop files here to start</b><small>Or click to choose. Pagewise suggests the right tools.</small></span></label>
+  <div class="sugg" id="sugg" hidden><p id="sggt"></p><div class="chips" id="sggc"></div></div>
   <div id="grid"></div>
 </div></section>
 
 <style>
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--mute);font-weight:600;text-decoration:none;margin-bottom:16px;min-height:44px}
+:root[dir=rtl] .arr{transform:scaleX(-1)}
 .whead{display:flex;gap:16px;align-items:center;margin-bottom:22px}
 .whead .ic{width:56px;height:56px;border-radius:50%;background:var(--tint);color:var(--pri);display:grid;place-items:center;flex:none}
 .whead h2{font-size:clamp(30px,3.6vw,42px)}
@@ -134,7 +155,7 @@ button,input,select{font:inherit;color:inherit}
 .hintline{font-size:14px;color:var(--mute);margin:12px 0 0}
 </style>
 <section class="band work" id="work" hidden><div class="wrap">
-  <a class="back" href="#">&larr; All tools</a>
+  <a class="back" href="#"><span class="arr" aria-hidden="true">&larr;</span><span>All tools</span></a>
   <div class="whead"><div class="ic" id="wicon"></div><div><h2 id="wtitle"></h2><p id="wdesc"></p></div></div>
   <div class="wbody">
     <div>
@@ -175,7 +196,7 @@ button,input,select{font:inherit;color:inherit}
         <div class="tg"><button class="tb" id="edundo" disabled>Undo</button><button class="tb" id="eddel" disabled>Delete</button></div>
         <input type="file" id="edimg" accept="image/*" hidden>
       </div>
-      <div class="edpages" id="edpages"></div>
+      <div class="edpages" id="edpages" translate="no" dir="ltr"></div>
 <style>
 .crop{margin-top:18px}
 .cnav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
@@ -194,7 +215,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
       <div class="crop" id="crop" hidden>
         <div class="cnav"><button class="tb" id="cprev" aria-label="Previous page">&larr;</button><span id="cpg"></span><button class="tb" id="cnext" aria-label="Next page">&rarr;</button><button class="tb" id="creset">Reset box</button></div>
-        <div class="cstage" id="cstage"><img id="cimg" alt="Page preview"><div class="crect" id="crect"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+        <div class="cstage" id="cstage" translate="no" dir="ltr"><img id="cimg" alt="Page preview"><div class="crect" id="crect"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
       </div>
     </div>
 <style>
@@ -209,7 +230,7 @@ button,input,select{font:inherit;color:inherit}
 .seg span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:14px;cursor:pointer}
 .seg input:checked+span{background:var(--pri);border-color:var(--pri);color:var(--on)}
 .seg input:focus-visible+span{outline:3px solid var(--pri);outline-offset:2px}
-.panel input[type=text],.panel input[type=number],.panel select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
+.panel input[type=text],.panel input[type=password],.panel input[type=number],.panel select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font-size:16px}
 .panel input[type=range]{width:100%;accent-color:var(--pri)}
 .chk{display:flex;gap:10px;align-items:center;font-size:14px}
 .chk input{width:20px;height:20px;accent-color:var(--pri)}
@@ -226,6 +247,12 @@ button,input,select{font:inherit;color:inherit}
 .res .r small{color:var(--mute);font-size:13px}
 .dl{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--pri);background:var(--bg);color:var(--pri);font-weight:600;cursor:pointer;white-space:nowrap}
 .dl.main{background:var(--pri);color:var(--on)}
+.res .r .ra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pvb{min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
+.cont{display:grid;gap:8px;padding-top:6px;border-top:1px solid var(--line)}
+.cont b{font-size:14px}
+.cont .chip{min-height:38px;padding:0 12px;font-size:13px}
+.cont .chip:hover{border-color:var(--pri);color:var(--pri)}
 </style>
     <aside class="panel" aria-label="Options">
       <div id="opts"></div>
@@ -242,7 +269,7 @@ button,input,select{font:inherit;color:inherit}
 .foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
-<footer class="band foot"><div class="wrap"><span>Pagewise runs entirely in your browser. Password-protected PDFs need their password removed first.</span><span>Built with pdf-lib and PDF.js</span></div></footer>
+<footer class="band foot"><div class="wrap"><span>Pagewise runs entirely in your browser. Your files never leave this device.</span><span translate="no">pdf-lib · PDF.js · Tesseract</span></div></footer>
 </div>
 </div>
 
@@ -266,17 +293,27 @@ button,input,select{font:inherit;color:inherit}
 .btn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
 .btn.main{background:var(--pri);border-color:var(--pri);color:var(--on)}
 </style>
+<style>
+.pvbox{width:min(920px,100%);height:min(92vh,100%);grid-template-rows:auto auto minmax(0,1fr)}
+.pvpages{display:grid;gap:14px;justify-items:center;align-content:start;background:var(--pan);padding:14px;border-radius:12px;overflow:auto}
+.pvpages img{max-width:100%;background:#fff;box-shadow:0 1px 4px rgb(0 0 0/.2)}
+</style>
+<div class="modal" id="pvm" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="mbox pvbox">
+  <div class="mhead"><h3 id="pvt">Preview</h3><button class="ib" id="pvx" aria-label="Close">&times;</button></div>
+  <p class="note" id="pvn" style="margin:0"></p>
+  <div class="pvpages" id="pvpages" translate="no"></div>
+</div></div>
 <div class="modal" id="sigm" hidden role="dialog" aria-modal="true" aria-labelledby="sigt"><div class="mbox">
   <div class="mhead"><h3 id="sigt">Your signature</h3><button class="ib" id="sigx" aria-label="Close">&times;</button></div>
-  <div id="sigsaved" hidden><p class="note" style="margin:0 0 8px">Tap a saved signature to place it.</p><div class="saved" id="savedlist"></div></div>
+  <div id="sigsaved" hidden><p class="note" style="margin:0 0 8px">Tap a saved signature to place it.</p><div class="saved" id="savedlist" translate="no"></div></div>
   <div class="mtabs"><button class="tb" data-mt="draw" aria-pressed="true">Draw</button><button class="tb" data-mt="type" aria-pressed="false">Type</button></div>
   <div id="mdraw" class="sigline"><canvas id="sigpad" aria-label="Signature pad"></canvas></div>
-  <div id="mtype" hidden><input id="sigtxt" type="text" placeholder="Type your name" autocomplete="name"><div class="sigprev" id="sigprev" style="margin-top:8px"></div></div>
+  <div id="mtype" hidden><input id="sigtxt" type="text" placeholder="Type your name" autocomplete="name"><div class="sigprev" id="sigprev" translate="no" dir="auto" style="margin-top:8px"></div></div>
   <div class="mrow"><div class="tg" id="sigcols"><button class="sw" data-k="#14110f" style="background:#14110f" aria-label="Black ink" aria-pressed="true"></button><button class="sw" data-k="#1d3fbf" style="background:#1d3fbf" aria-label="Blue ink" aria-pressed="false"></button><button class="sw" data-k="#136b7f" style="background:#136b7f" aria-label="Teal ink" aria-pressed="false"></button></div><button class="btn" id="sigclr">Clear</button></div>
   <label class="chk"><input type="checkbox" id="sigkeep" checked> Remember this signature on this device</label>
   <div class="mrow"><span></span><button class="btn main" id="sigok">Use signature</button></div>
 </div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@cantoo/pdf-lib@2.11.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -307,23 +344,35 @@ const T={
   <div class="opt" id="rangeBox"><label for="ranges">Pages</label><input type="text" id="ranges" name="ranges" value="1-2, 3-end" autocomplete="off"><p class="note">Separate ranges with commas, for example 1-3, 5, 8-end.</p></div>`},
  organize:{n:'Organize pages',d:'Reorder, rotate or delete individual pages, then save.',acc:PDF,go:'Save PDF',ic:I('<rect x="3" y="3" width="7" height="8" rx="1"/><rect x="14" y="3" width="7" height="8" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 17.5h7M18 14.5l3 3-3 3"/>'),
   opts:'<p class="note">Changes are applied when you save. Your original file is not touched.</p>'},
- rotate:{n:'Rotate PDF',d:'Turn every page by a quarter, half or three-quarter turn.',acc:PDF,go:'Rotate PDF',ic:I(doc+'<path d="M9 13a3 3 0 1 0 3-3h-1M11 8l-1.5 2L11 12"/>'),
+ rotate:{n:'Rotate PDF',d:'Turn every page by a quarter, half or three-quarter turn.',acc:PDF,multi:1,go:'Rotate PDF',ic:I(doc+'<path d="M9 13a3 3 0 1 0 3-3h-1M11 8l-1.5 2L11 12"/>'),
   opts:`<div class="opt"><span class="lab">Turn pages</span>${seg('angle',[['90','90° right'],['180','180°'],['270','90° left']],'90')}</div>`},
- compress:{n:'Compress PDF',d:'Shrink scanned or image-heavy PDFs so they fit in an email.',acc:PDF,go:'Compress PDF',ic:I(doc+'<path d="M12 7v4M10 9.5l2 2 2-2M12 18v-4M10 15.5l2-2 2 2"/>'),
-  opts:`<div class="opt"><span class="lab">Compression</span>${seg('level',[['light','Light'],['balanced','Balanced'],['strong','Strong']],'balanced')}</div>
-  <p class="note">Pages are re-drawn as images, so text in the result can no longer be selected or searched. Best for scans and photo-heavy files.</p>`},
+ compress:{n:'Compress PDF',d:'Shrink PDFs so they fit in an email, while keeping the text sharp.',acc:PDF,multi:1,go:'Compress PDF',ic:I(doc+'<path d="M12 7v4M10 9.5l2 2 2-2M12 18v-4M10 15.5l2-2 2 2"/>'),
+  opts:`<div class="opt"><span class="lab">Method</span>${seg('cmode',[['smart','Keep text'],['flat','Pages as images']],'smart')}</div>
+  <div class="opt"><span class="lab">Compression</span>${seg('level',[['light','Light'],['balanced','Balanced'],['strong','Strong']],'balanced')}</div>
+  <p class="note" id="cnote"></p>`},
+ ocr:{n:'Recognize text (OCR)',d:'Turn scanned pages into searchable, copyable text in English, Arabic or French.',acc:PDF,go:'Recognize text',ic:I(doc+'<path d="M9 11h6M9 14h6M9 17h4"/><path d="M3 7V4h3M21 7V4h-3" />'),
+  opts:`<div class="opt"><span class="lab">Language of the document</span>${seg('olang',[['eng','English'],['ara','Arabic'],['fra','French'],['ara+eng','Arabic + English']],'eng')}</div>
+  <p class="note">You get a searchable PDF that looks exactly like the original, plus a text file. The first time, it downloads the language data (2 to 4 MB), so it needs an internet connection once.</p>`},
+ protect:{n:'Protect PDF',d:'Lock PDFs with a password and block printing, copying or editing.',acc:PDF,multi:1,go:'Protect PDF',ic:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
+  opts:`<div class="opt"><label for="ppw">Password</label><input type="password" id="ppw" name="ppw" autocomplete="new-password"></div>
+  <div class="opt"><label for="ppw2">Type it again</label><input type="password" id="ppw2" name="ppw2" autocomplete="new-password"></div>
+  <div class="opt"><span class="lab">Also block</span><label class="chk"><input type="checkbox" name="pnoprint"> Printing</label><label class="chk"><input type="checkbox" name="pnocopy"> Copying text</label><label class="chk"><input type="checkbox" name="pnoedit"> Editing</label></div>
+  <p class="note">Uses strong AES-256 encryption. Keep the password safe: nobody, including Pagewise, can recover it.</p>`},
+ unlock:{n:'Unlock PDF',d:'Remove the password and printing or copying limits from PDFs you can open.',acc:PDF,multi:1,go:'Unlock PDF',ic:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'),
+  opts:`<div class="opt"><label for="upw">Password</label><input type="password" id="upw" name="upw" autocomplete="current-password"></div>
+  <p class="note">Leave it empty for files that open without a password but block printing or copying.</p>`},
  img2pdf:{n:'Images to PDF',d:'Turn JPG, PNG or WebP images into a single PDF.',acc:'image/*',multi:1,go:'Create PDF',ic:I('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>'),
   opts:`<div class="opt"><span class="lab">Page size</span>${seg('size',[['fit','Same as image'],['a4','A4'],['letter','Letter']],'a4')}</div>
   <div class="opt"><span class="lab">Margin</span>${seg('margin',[['0','None'],['20','Small'],['40','Large']],'20')}</div>`},
  pdf2img:{n:'PDF to images',d:'Save each page as a JPG or PNG picture.',acc:PDF,go:'Convert to images',ic:I(doc+'<circle cx="10" cy="11" r="1.5"/><path d="M18 17l-4-4-6 6"/>'),
   opts:`<div class="opt"><span class="lab">Format</span>${seg('fmt',[['jpg','JPG'],['png','PNG']],'jpg')}</div>
   <div class="opt"><span class="lab">Resolution</span>${seg('dpi',[['72','Screen 72 dpi'],['150','Standard 150 dpi'],['300','Print 300 dpi']],'150')}</div>`},
- numbers:{n:'Page numbers',d:'Stamp page numbers in the corner or centre of each page.',acc:PDF,go:'Add page numbers',ic:I(doc+'<path d="M10 17h4M12 17v-5l-1.5 1"/>'),
+ numbers:{n:'Page numbers',d:'Stamp page numbers in the corner or centre of each page.',acc:PDF,multi:1,go:'Add page numbers',ic:I(doc+'<path d="M10 17h4M12 17v-5l-1.5 1"/>'),
   opts:`<div class="opt"><label for="pos">Position</label><select id="pos" name="pos">${POS.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></div>
   <div class="opt"><label for="fmt">Format</label><select id="fmt" name="fmt"><option value="n">1</option><option value="pn">Page 1</option><option value="pnt">Page 1 of 12</option><option value="nt">1 / 12</option></select></div>
   <div class="opt"><label for="start">First number</label><input type="number" id="start" name="start" value="1" min="0"></div>
   <label class="chk"><input type="checkbox" id="skip" name="skip"> Leave the first page (cover) unnumbered</label>`},
- watermark:{n:'Watermark',d:'Stamp text such as CONFIDENTIAL or DRAFT across every page.',acc:PDF,go:'Add watermark',ic:I(doc+'<path d="M8 16l8-8M9 9h.01"/>'),
+ watermark:{n:'Watermark',d:'Stamp text such as CONFIDENTIAL or DRAFT across every page.',acc:PDF,multi:1,go:'Add watermark',ic:I(doc+'<path d="M8 16l8-8M9 9h.01"/>'),
   opts:`<div class="opt"><label for="wtext">Text</label><input type="text" id="wtext" name="wtext" value="CONFIDENTIAL" maxlength="60"></div>
   <div class="opt"><span class="lab">Angle</span>${seg('wang',[['45','Diagonal'],['0','Horizontal']],'45')}</div>
   <div class="opt"><span class="lab">Colour</span>${seg('wcol',[['#808080','Grey'],['#c0392b','Red'],['#136b7f','Teal']],'#808080')}</div>
@@ -332,14 +381,188 @@ const T={
   <p class="note">Any language works, including Arabic and French accents.</p>`}
 };
 
-const NC={'--g1':'#4bc6e2','--g2':'#a1dcf5','--g3':'#e6f4f7'};
-const G=[['Organize','--g1',['merge','split','organize','rotate','crop']],['Edit & sign','--g2',['edit','sign','numbers','watermark']],['Convert & compress','--g3',['compress','img2pdf','pdf2img']]];
+const NC={'--g1':'#4bc6e2','--g2':'#a1dcf5','--g3':'#e6f4f7','--g4':'#7fe0c8'};
+const BATCH=new Set(['rotate','compress','numbers','watermark','protect','unlock']);
+const G=[['Organize','--g1',['merge','split','organize','rotate','crop']],['Edit & sign','--g2',['edit','sign','numbers','watermark']],['Convert & compress','--g3',['compress','ocr','img2pdf','pdf2img']],['Security','--g4',['protect','unlock']]];
 const gOf=k=>G.find(g=>g[2].includes(k))[1];
 $('#grid').innerHTML=G.map(([n,c,ks])=>`<section class="grp" style="--c:var(${c})"><div class="gl"><h2>${n}</h2><i></i><b>${ks.length} tools</b></div><div class="cards">${ks.map(k=>`<a class="tool" href="#${k}"><span class="ic">${T[k].ic}</span><b>${T[k].n}</b><span>${T[k].d}</span></a>`).join('')}</div></section>`).join('');
 $('#nav').innerHTML=G.map(([n,c,ks])=>`<div class="ng" style="--n:${NC[c]}"><p class="nh">${n}</p>${ks.map(k=>`<a class="nl" href="#${k}" data-k="${k}">${T[k].n}</a>`).join('')}</div>`).join('');
 function navMark(id){document.querySelectorAll('.nl').forEach(a=>{if(a.dataset.k===id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}else a.removeAttribute('aria-current')})}
 
-let cur=null,files=[],pages=[],pjDoc=null,thumbs=[],dlNS=null,results=[];
+/* ---------- Languages: English, Arabic (right to left), French ---------- */
+const L10N=[
+['Files are processed on this device and never uploaded.','تتم معالجة الملفات على هذا الجهاز ولا يتم رفعها أبدًا.','Les fichiers sont traités sur cet appareil et ne sont jamais envoyés.'],
+['Install as desktop app','تثبيت كتطبيق على الكمبيوتر','Installer comme application'],
+['Open desktop app','فتح تطبيق الكمبيوتر','Ouvrir l’application'],
+['What do you need to do with your PDF?','ماذا تريد أن تفعل بملف PDF؟','Que voulez-vous faire avec votre PDF ?'],
+['Pick a tool. Everything runs on this device, so your files stay private and nothing waits on an upload.','اختر أداة. كل شيء يعمل على هذا الجهاز، لذلك تبقى ملفاتك خاصة ولا داعي لانتظار أي رفع.','Choisissez un outil. Tout fonctionne sur cet appareil : vos fichiers restent privés et rien n’attend un envoi.'],
+['Drop files here to start','أفلت الملفات هنا للبدء','Déposez vos fichiers ici pour commencer'],
+['Or click to choose. Pagewise suggests the right tools.','أو انقر للاختيار. سيقترح Pagewise الأدوات المناسبة.','Ou cliquez pour choisir. Pagewise vous propose les bons outils.'],
+['1 PDF file ready. What do you want to do with it?','ملف PDF واحد جاهز. ماذا تريد أن تفعل به؟','1 fichier PDF prêt. Que voulez-vous en faire ?'],
+['# PDF files ready. What do you want to do with them?','# ملفات PDF جاهزة. ماذا تريد أن تفعل بها؟','# fichiers PDF prêts. Que voulez-vous en faire ?'],
+['Please choose PDF files.','يرجى اختيار ملفات PDF.','Veuillez choisir des fichiers PDF.'],
+['Those files are not images.','هذه الملفات ليست صورًا.','Ces fichiers ne sont pas des images.'],
+['All tools','كل الأدوات','Tous les outils'],
+['Organize','تنظيم','Organiser'],['Edit & sign','تحرير وتوقيع','Modifier et signer'],['Convert & compress','تحويل وضغط','Convertir et compresser'],['Security','الحماية','Sécurité'],
+['# tools','# أدوات','# outils'],
+['Merge PDF','دمج PDF','Fusionner PDF'],['Combine several PDFs into one, in the order you set.','اجمع عدة ملفات PDF في ملف واحد بالترتيب الذي تختاره.','Combinez plusieurs PDF en un seul, dans l’ordre choisi.'],['Merge PDFs','دمج الملفات','Fusionner les PDF'],
+['Add two or more PDFs. Use the arrows to change their order.','أضف ملفين أو أكثر. استخدم الأسهم لتغيير الترتيب.','Ajoutez au moins deux PDF. Utilisez les flèches pour changer l’ordre.'],
+['Edit PDF','تحرير PDF','Modifier PDF'],['Add text, signatures, highlights, boxes and images, or white out parts of a page.','أضف نصًا وتوقيعات وتظليلًا ومربعات وصورًا، أو امسح أجزاء من الصفحة.','Ajoutez du texte, des signatures, du surlignage, des cadres et des images, ou masquez des zones.'],['Save edited PDF','حفظ الملف المعدَّل','Enregistrer le PDF modifié'],
+['Existing text in a PDF cannot be retyped directly. To change a word, cover it with Whiteout, then add new Text on top. Double-click a text box to edit it, and drag the corner dot to resize.','لا يمكن إعادة كتابة النص الموجود في ملف PDF مباشرة. لتغيير كلمة، غطِّها بأداة الطمس ثم أضف نصًا جديدًا فوقها. انقر مرتين على مربع النص لتعديله، واسحب نقطة الزاوية لتغيير الحجم.','Le texte existant d’un PDF ne peut pas être retapé directement. Pour changer un mot, masquez-le avec Effaceur puis ajoutez un Texte par-dessus. Double-cliquez sur un texte pour le modifier et faites glisser le point d’angle pour le redimensionner.'],
+['Fill & sign','تعبئة وتوقيع','Remplir et signer'],['Sign documents with a saved signature, and add the date, ticks or text.','وقّع المستندات بتوقيع محفوظ، وأضف التاريخ وعلامات الصح أو النص.','Signez avec une signature enregistrée et ajoutez la date, des coches ou du texte.'],['Save signed PDF','حفظ الملف الموقّع','Enregistrer le PDF signé'],
+['Add to the page','إضافة إلى الصفحة','Ajouter à la page'],['Signature','التوقيع','Signature'],["Today's date",'تاريخ اليوم','Date du jour'],['Tick ✓','علامة صح ✓','Coche ✓'],['Cross ✗','علامة خطأ ✗','Croix ✗'],['Text','نص','Texte'],
+['Pick an item, then tap the page where it goes. Drag to move it and use the corner dot to resize. Signatures you save stay on this device only.','اختر عنصرًا ثم انقر على مكانه في الصفحة. اسحبه لتحريكه واستخدم نقطة الزاوية لتغيير حجمه. التوقيعات المحفوظة تبقى على هذا الجهاز فقط.','Choisissez un élément puis touchez la page à l’endroit voulu. Faites-le glisser pour le déplacer et utilisez le point d’angle pour le redimensionner. Les signatures enregistrées restent sur cet appareil.'],
+['Crop PDF','قص PDF','Rogner PDF'],['Trim the margins off every page, or off a single page.','قص الهوامش من كل الصفحات أو من صفحة واحدة.','Rognez les marges de toutes les pages ou d’une seule page.'],
+['Apply crop to','تطبيق القص على','Appliquer à'],['All pages','كل الصفحات','Toutes les pages'],['This page only','هذه الصفحة فقط','Cette page seulement'],
+['Drag the corners of the box on the page. Use the arrows to check other pages.','اسحب زوايا المربع على الصفحة. استخدم الأسهم لمراجعة الصفحات الأخرى.','Faites glisser les coins du cadre. Utilisez les flèches pour vérifier les autres pages.'],
+['Cropped page: # × # mm (was # × # mm)','الصفحة بعد القص: # × # مم (كانت # × # مم)','Page rognée : # × # mm (avant # × # mm)'],
+['Split PDF','تقسيم PDF','Diviser PDF'],['Pull out page ranges as new files, or give every page its own file.','استخرج نطاقات من الصفحات كملفات جديدة، أو اجعل لكل صفحة ملفًا خاصًا.','Extrayez des plages de pages en nouveaux fichiers, ou un fichier par page.'],
+['Mode','الطريقة','Mode'],['Ranges to files','النطاقات إلى ملفات','Plages en fichiers'],['Extract into one','استخراج في ملف واحد','Extraire en un seul'],['Every page','كل صفحة','Chaque page'],['Pages','الصفحات','Pages'],
+['Separate ranges with commas, for example 1-3, 5, 8-end.','افصل النطاقات بفواصل، مثل 1-3, 5, 8-end.','Séparez les plages par des virgules, par exemple 1-3, 5, 8-end.'],
+['Organize pages','تنظيم الصفحات','Organiser les pages'],['Reorder, rotate or delete individual pages, then save.','أعد ترتيب الصفحات أو دوّرها أو احذفها، ثم احفظ.','Réordonnez, faites pivoter ou supprimez des pages, puis enregistrez.'],['Save PDF','حفظ الملف','Enregistrer le PDF'],
+['Changes are applied when you save. Your original file is not touched.','تُطبَّق التغييرات عند الحفظ. لا يتغير ملفك الأصلي.','Les modifications s’appliquent à l’enregistrement. Votre fichier d’origine n’est pas modifié.'],
+['Drag pages to reorder them, or use the arrows. Deleted pages stay faded until you restore them.','اسحب الصفحات لإعادة ترتيبها أو استخدم الأسهم. تبقى الصفحات المحذوفة باهتة حتى تستعيدها.','Faites glisser les pages pour les réordonner ou utilisez les flèches. Les pages supprimées restent estompées jusqu’à leur restauration.'],
+['Rotate PDF','تدوير PDF','Faire pivoter PDF'],['Turn every page by a quarter, half or three-quarter turn.','دوّر كل الصفحات ربع دورة أو نصف دورة أو ثلاثة أرباع دورة.','Faites pivoter chaque page d’un quart, d’un demi ou de trois quarts de tour.'],
+['Turn pages','تدوير الصفحات','Faire pivoter'],['90° right','90° يمينًا','90° à droite'],['180°','180°','180°'],['90° left','90° يسارًا','90° à gauche'],
+['Compress PDF','ضغط PDF','Compresser PDF'],['Shrink PDFs so they fit in an email, while keeping the text sharp.','صغّر حجم ملفات PDF لتناسب البريد الإلكتروني مع بقاء النص واضحًا.','Réduisez vos PDF pour un envoi par e-mail, en gardant un texte net.'],
+['Method','الطريقة','Méthode'],['Keep text','الحفاظ على النص','Garder le texte'],['Pages as images','الصفحات كصور','Pages en images'],
+['Compression','مستوى الضغط','Compression'],['Light','خفيف','Légère'],['Balanced','متوازن','Équilibrée'],['Strong','قوي','Forte'],
+['Shrinks the photos and scans inside the PDF. Text stays sharp, selectable and searchable.','يصغّر الصور والمستندات الممسوحة داخل الملف. يبقى النص واضحًا وقابلًا للتحديد والبحث.','Réduit les photos et numérisations du PDF. Le texte reste net, sélectionnable et recherchable.'],
+['Pages are re-drawn as pictures, so text can no longer be selected or searched. Use this for scans when Keep text is not enough.','تُعاد رسم الصفحات كصور، فلا يمكن تحديد النص أو البحث فيه. استخدمه للمستندات الممسوحة عندما لا يكفي خيار الحفاظ على النص.','Les pages sont redessinées en images : le texte n’est plus sélectionnable. À utiliser pour les numérisations si « Garder le texte » ne suffit pas.'],
+['Recognize text (OCR)','التعرّف على النص (OCR)','Reconnaissance de texte (OCR)'],['Turn scanned pages into searchable, copyable text in English, Arabic or French.','حوّل الصفحات الممسوحة إلى نص قابل للبحث والنسخ بالعربية أو الإنجليزية أو الفرنسية.','Transformez des pages numérisées en texte recherchable et copiable, en anglais, arabe ou français.'],['Recognize text','التعرّف على النص','Reconnaître le texte'],
+['Language of the document','لغة المستند','Langue du document'],['English','الإنجليزية','Anglais'],['Arabic','العربية','Arabe'],['French','الفرنسية','Français'],['Arabic + English','العربية + الإنجليزية','Arabe + anglais'],
+['You get a searchable PDF that looks exactly like the original, plus a text file. The first time, it downloads the language data (2 to 4 MB), so it needs an internet connection once.','ستحصل على ملف PDF قابل للبحث يبدو تمامًا مثل الأصل، مع ملف نصي. في المرة الأولى يتم تنزيل بيانات اللغة (2 إلى 4 ميغابايت)، لذا يلزم الاتصال بالإنترنت مرة واحدة.','Vous obtenez un PDF recherchable identique à l’original, plus un fichier texte. La première fois, les données de langue (2 à 4 Mo) sont téléchargées : une connexion internet est nécessaire une fois.'],
+['Loading text recognition…','جارٍ تحميل أداة التعرّف على النص…','Chargement de la reconnaissance de texte…'],
+['Recognizing text on page # of #…','جارٍ التعرّف على نص الصفحة # من #…','Reconnaissance du texte, page # sur #…'],
+['Text recognition could not start.','تعذّر بدء التعرّف على النص.','La reconnaissance de texte n’a pas pu démarrer.'],
+['It needs an internet connection the first time to download its language data.','تحتاج إلى اتصال بالإنترنت في المرة الأولى لتنزيل بيانات اللغة.','Une connexion internet est nécessaire la première fois pour télécharger les données de langue.'],
+['If you are using Pagewise inside Claude, open your Pagewise website instead.','إذا كنت تستخدم Pagewise داخل Claude، فافتح موقع Pagewise الخاص بك بدلًا من ذلك.','Si vous utilisez Pagewise dans Claude, ouvrez plutôt votre site Pagewise.'],
+['Protect PDF','حماية PDF','Protéger PDF'],['Lock PDFs with a password and block printing, copying or editing.','اقفل ملفات PDF بكلمة مرور وامنع الطباعة أو النسخ أو التعديل.','Verrouillez vos PDF par mot de passe et bloquez l’impression, la copie ou la modification.'],
+['Password','كلمة المرور','Mot de passe'],['Type it again','أعد كتابتها','Retapez-le'],['Also block','امنع أيضًا','Bloquer aussi'],['Printing','الطباعة','L’impression'],['Copying text','نسخ النص','La copie du texte'],['Editing','التعديل','La modification'],
+['Uses strong AES-256 encryption. Keep the password safe: nobody, including Pagewise, can recover it.','يستخدم تشفيرًا قويًا AES-256. احتفظ بكلمة المرور في مكان آمن: لا يمكن لأحد، ولا حتى Pagewise، استعادتها.','Chiffrement AES-256. Conservez le mot de passe : personne, pas même Pagewise, ne peut le récupérer.'],
+['Use a password of at least 4 characters.','استخدم كلمة مرور من 4 أحرف على الأقل.','Utilisez un mot de passe d’au moins 4 caractères.'],
+['The two passwords do not match.','كلمتا المرور غير متطابقتين.','Les deux mots de passe ne correspondent pas.'],
+['Unlock PDF','فتح قفل PDF','Déverrouiller PDF'],['Remove the password and printing or copying limits from PDFs you can open.','أزل كلمة المرور وقيود الطباعة أو النسخ من الملفات التي يمكنك فتحها.','Supprimez le mot de passe et les limites d’impression ou de copie des PDF que vous pouvez ouvrir.'],
+['Leave it empty for files that open without a password but block printing or copying.','اتركها فارغة للملفات التي تُفتح بدون كلمة مرور لكنها تمنع الطباعة أو النسخ.','Laissez vide pour les fichiers qui s’ouvrent sans mot de passe mais bloquent l’impression ou la copie.'],
+['That password is not correct.','كلمة المرور غير صحيحة.','Ce mot de passe est incorrect.'],
+['This file needs its password.','هذا الملف يحتاج إلى كلمة المرور.','Ce fichier nécessite son mot de passe.'],['Type it in the Password box.','اكتبها في خانة كلمة المرور.','Saisissez-le dans le champ Mot de passe.'],
+['Password-protected','محمي بكلمة مرور','Protégé par mot de passe'],['Not password-protected','غير محمي بكلمة مرور','Non protégé'],
+['Password-protected.','محمي بكلمة مرور.','Protégé par mot de passe.'],['Use Unlock PDF first.','استخدم أداة فتح القفل أولًا.','Utilisez d’abord Déverrouiller PDF.'],
+['Could not be read as a PDF.','تعذّرت قراءته كملف PDF.','Illisible en tant que PDF.'],
+['Images to PDF','صور إلى PDF','Images en PDF'],['Turn JPG, PNG or WebP images into a single PDF.','حوّل صور JPG أو PNG أو WebP إلى ملف PDF واحد.','Transformez des images JPG, PNG ou WebP en un seul PDF.'],['Create PDF','إنشاء PDF','Créer le PDF'],
+['Page size','حجم الصفحة','Format de page'],['Same as image','مثل الصورة','Comme l’image'],['A4','A4','A4'],['Letter','Letter','Lettre US'],['Margin','الهامش','Marge'],['None','بدون','Aucune'],['Small','صغير','Petite'],['Large','كبير','Grande'],
+['PDF to images','PDF إلى صور','PDF en images'],['Save each page as a JPG or PNG picture.','احفظ كل صفحة كصورة JPG أو PNG.','Enregistrez chaque page en image JPG ou PNG.'],['Convert to images','تحويل إلى صور','Convertir en images'],
+['Format','الصيغة','Format'],['Resolution','الدقة','Résolution'],['Screen 72 dpi','للشاشة 72 dpi','Écran 72 dpi'],['Standard 150 dpi','عادية 150 dpi','Standard 150 dpi'],['Print 300 dpi','للطباعة 300 dpi','Impression 300 dpi'],
+['Page numbers','ترقيم الصفحات','Numéros de page'],['Stamp page numbers in the corner or centre of each page.','أضف أرقام الصفحات في الزاوية أو الوسط.','Ajoutez les numéros de page dans un coin ou au centre.'],['Add page numbers','إضافة الأرقام','Ajouter les numéros'],
+['Position','الموضع','Position'],['Bottom centre','أسفل الوسط','En bas au centre'],['Bottom right','أسفل اليمين','En bas à droite'],['Bottom left','أسفل اليسار','En bas à gauche'],['Top centre','أعلى الوسط','En haut au centre'],['Top right','أعلى اليمين','En haut à droite'],['Top left','أعلى اليسار','En haut à gauche'],
+['Page 1','Page 1','Page 1'],['Page 1 of 12','Page 1 of 12','Page 1 of 12'],['First number','الرقم الأول','Premier numéro'],
+['Leave the first page (cover) unnumbered','اترك الصفحة الأولى (الغلاف) بدون رقم','Ne pas numéroter la première page (couverture)'],
+['Watermark','علامة مائية','Filigrane'],['Stamp text such as CONFIDENTIAL or DRAFT across every page.','اطبع نصًا مثل «سري» أو «مسودة» على كل الصفحات.','Apposez un texte comme CONFIDENTIEL ou BROUILLON sur chaque page.'],['Add watermark','إضافة العلامة','Ajouter le filigrane'],
+['Angle','الزاوية','Angle'],['Diagonal','مائل','Diagonale'],['Horizontal','أفقي','Horizontale'],['Colour','اللون','Couleur'],['Grey','رمادي','Gris'],['Red','أحمر','Rouge'],['Teal','أزرق مخضر','Bleu canard'],['Size','الحجم','Taille'],['Opacity','الشفافية','Opacité'],
+['Any language works, including Arabic and French accents.','تعمل أي لغة، بما فيها العربية والحروف الفرنسية.','Toutes les langues fonctionnent, y compris l’arabe et les accents.'],
+['Type the watermark text first.','اكتب نص العلامة المائية أولًا.','Saisissez d’abord le texte du filigrane.'],
+['Choose files','اختر الملفات','Choisir des fichiers'],['Choose a file','اختر ملفًا','Choisir un fichier'],['or drop them here','أو أفلتها هنا','ou déposez-les ici'],
+['JPG, PNG, WebP or GIF images','صور JPG أو PNG أو WebP أو GIF','Images JPG, PNG, WebP ou GIF'],['PDF files','ملفات PDF','Fichiers PDF'],['One PDF file','ملف PDF واحد','Un fichier PDF'],
+['# page','# صفحة','# page'],['# pages','# صفحات','# pages'],['# KB','# ك.ب','# Ko'],['# MB','# م.ب','# Mo'],['# B','# بايت','# o'],['all files','كل الملفات','tous les fichiers'],
+['Select','تحديد','Sélection'],['Draw','رسم','Dessin'],['Highlight','تظليل','Surligner'],['Whiteout','طمس','Effaceur'],['Box','مربع','Cadre'],['Image','صورة','Image'],
+['Text size','حجم النص','Taille du texte'],['Line width','سُمك الخط','Épaisseur'],['Serif','خط مزخرف','Serif'],['Undo','تراجع','Annuler'],['Delete','حذف','Supprimer'],
+['Reset box','إعادة ضبط المربع','Réinitialiser'],['Page # of #','الصفحة # من #','Page # sur #'],
+['Your signature','توقيعك','Votre signature'],['Tap a saved signature to place it.','انقر على توقيع محفوظ لوضعه.','Touchez une signature enregistrée pour la placer.'],['Type','كتابة','Saisir'],['Type your name','اكتب اسمك','Saisissez votre nom'],['Clear','مسح','Effacer'],
+['Remember this signature on this device','احفظ هذا التوقيع على هذا الجهاز','Mémoriser cette signature sur cet appareil'],['Use signature','استخدام التوقيع','Utiliser la signature'],
+['Pagewise runs entirely in your browser. Your files never leave this device.','يعمل Pagewise بالكامل داخل متصفحك. لا تغادر ملفاتك هذا الجهاز أبدًا.','Pagewise fonctionne entièrement dans votre navigateur. Vos fichiers ne quittent jamais cet appareil.'],
+['Download','تنزيل','Télécharger'],['Download all','تنزيل الكل','Tout télécharger'],['Preview','معاينة','Aperçu'],['Continue with','متابعة باستخدام','Continuer avec'],
+['Showing the first 30 of # pages.','عرض أول 30 من أصل # صفحة.','Affichage des 30 premières pages sur #.'],['This file cannot be previewed here.','لا يمكن معاينة هذا الملف هنا.','Ce fichier ne peut pas être prévisualisé ici.'],['Download it to open it.','نزّله لفتحه.','Téléchargez-le pour l’ouvrir.'],
+['Showing the first 60 files.','عرض أول 60 ملفًا.','Affichage des 60 premiers fichiers.'],['The zip holds all of them.','ملف zip يحتوي عليها كلها.','Le zip les contient tous.'],
+['Reading pages…','جارٍ قراءة الصفحات…','Lecture des pages…'],['# pages ready.','# صفحات جاهزة.','# pages prêtes.'],['# page ready.','صفحة واحدة جاهزة.','# page prête.'],
+['Pick a tool from the bar above the page.','اختر أداة من الشريط فوق الصفحة.','Choisissez un outil dans la barre au-dessus de la page.'],['Drag the corners of the box.','اسحب زوايا المربع.','Faites glisser les coins du cadre.'],
+['Working…','جارٍ العمل…','Traitement…'],['Packing a zip…','جارٍ إنشاء ملف zip…','Création du zip…'],['Done.','تم.','Terminé.'],['Your file is ready.','ملفك جاهز.','Votre fichier est prêt.'],['# files ready.','# ملفات جاهزة.','# fichiers prêts.'],
+['File # of #…','الملف # من #…','Fichier # sur #…'],['Compressing page # of #…','جارٍ ضغط الصفحة # من #…','Compression de la page # sur #…'],['Rendering page # of #…','جارٍ تحويل الصفحة # من #…','Rendu de la page # sur #…'],
+['This file is already compact.','هذا الملف مضغوط بالفعل.','Ce fichier est déjà compact.'],['Keep the original, or try Strong or Pages as images.','احتفظ بالأصل، أو جرّب «قوي» أو «الصفحات كصور».','Gardez l’original ou essayez Forte ou Pages en images.'],
+['Open a PDF first.','افتح ملف PDF أولًا.','Ouvrez d’abord un PDF.'],['Draw your signature in the box first.','ارسم توقيعك في المربع أولًا.','Dessinez d’abord votre signature dans le cadre.'],
+['Tap the page where it should go.','انقر على المكان المطلوب في الصفحة.','Touchez la page à l’endroit voulu.'],['Tap the page where your signature should go.','انقر على مكان التوقيع في الصفحة.','Touchez la page à l’endroit de votre signature.'],
+['Placed.','تمت الإضافة.','Placé.'],['Drag it to adjust, or pick another item.','اسحبه للضبط أو اختر عنصرًا آخر.','Faites-le glisser pour l’ajuster ou choisissez un autre élément.'],
+['Image placed on page #.','تمت إضافة الصورة في الصفحة #.','Image placée sur la page #.'],['Drag it into place and use the corner dot to resize.','اسحبها إلى مكانها واستخدم نقطة الزاوية لتغيير حجمها.','Faites-la glisser et utilisez le point d’angle pour la redimensionner.'],
+['That image could not be read.','تعذّرت قراءة هذه الصورة.','Cette image est illisible.'],
+['Nothing has been added yet.','لم تتم إضافة أي شيء بعد.','Rien n’a encore été ajouté.'],['Pick a tool and mark up a page first.','اختر أداة وأضف شيئًا إلى الصفحة أولًا.','Choisissez un outil et annotez d’abord une page.'],
+['Every page is deleted.','كل الصفحات محذوفة.','Toutes les pages sont supprimées.'],['Restore at least one.','استعد صفحة واحدة على الأقل.','Restaurez-en au moins une.'],
+['Enter at least one page or range.','أدخل صفحة أو نطاقًا واحدًا على الأقل.','Indiquez au moins une page ou une plage.'],
+['The PDF engine did not load.','لم يتم تحميل محرك PDF.','Le moteur PDF ne s’est pas chargé.'],['Check your connection and reload the page.','تحقق من الاتصال وأعد تحميل الصفحة.','Vérifiez votre connexion et rechargez la page.'],['Check your connection and reload.','تحقق من الاتصال وأعد التحميل.','Vérifiez votre connexion et rechargez.'],
+['Another download is waiting for your confirmation.','هناك تنزيل آخر بانتظار تأكيدك.','Un autre téléchargement attend votre confirmation.'],['Something went wrong with this file.','حدث خطأ في هذا الملف.','Un problème est survenu avec ce fichier.'],
+['The download could not start here.','تعذّر بدء التنزيل هنا.','Le téléchargement n’a pas pu démarrer ici.'],['Try again, or open the page in a browser.','حاول مرة أخرى أو افتح الصفحة في متصفح.','Réessayez ou ouvrez la page dans un navigateur.'],
+['Language','اللغة','Langue'],['Close','إغلاق','Fermer'],['Remove','إزالة','Retirer'],['Move up','تحريك لأعلى','Monter'],['Move down','تحريك لأسفل','Descendre'],['Move earlier','تحريك للأمام','Avancer'],['Move later','تحريك للخلف','Reculer'],['Rotate','تدوير','Pivoter'],['Restore','استعادة','Restaurer'],
+['Previous page','الصفحة السابقة','Page précédente'],['Next page','الصفحة التالية','Page suivante'],['Delete signature','حذف التوقيع','Supprimer la signature'],['Use this signature','استخدام هذا التوقيع','Utiliser cette signature'],['Black ink','حبر أسود','Encre noire'],['Blue ink','حبر أزرق','Encre bleue'],['Teal ink','حبر أزرق مخضر','Encre bleu canard'],
+['Edit tools','أدوات التحرير','Outils de modification'],['Options','الخيارات','Options'],['Tools','الأدوات','Outils'],['Signature pad','لوحة التوقيع','Zone de signature'],['Page preview','معاينة الصفحة','Aperçu de la page']
+];
+const DICT=Object.create(null);L10N.forEach(([e,a,f])=>{DICT[e]={ar:a,fr:f}});
+const PATS=[
+ [/^Done\. (.+) down to (.+), (\d+)% smaller\.$/,{ar:(a,b,c)=>`تم. انخفض الحجم من ${a} إلى ${b}، أي أصغر بنسبة ${c}%.`,fr:(a,b,c)=>`Terminé. ${a} réduit à ${b}, soit ${c} % de moins.`}],
+ [/^Done, but the result \((.+)\) is not smaller than the original \((.+)\)\.$/,{ar:(a,b)=>`تم، لكن النتيجة (${a}) ليست أصغر من الأصل (${b}).`,fr:(a,b)=>`Terminé, mais le résultat (${a}) n’est pas plus petit que l’original (${b}).`}],
+ [/^Saved (.+)\.$/,{ar:a=>`تم حفظ ${a}.`,fr:a=>`${a} enregistré.`}],
+ [/^Colour (#[0-9a-f]{6})$/i,{ar:a=>`اللون ${a}`,fr:a=>`Couleur ${a}`}],
+ [/^Page (\d+)$/,{ar:a=>`الصفحة ${a}`,fr:a=>`Page ${a}`}]
+];
+let LANG='en';try{const v=localStorage.getItem('pagewise.lang');if(v==='ar'||v==='fr')LANG=v}catch(e){}
+const NUM=/\d+(?:[.,]\d+)?/g;
+function trS(t){
+  const d=DICT[t];if(d)return d[LANG];
+  const ns=t.match(NUM);if(ns){const k=DICT[t.replace(NUM,'#')];if(k){let i=0;return k[LANG].replace(/#/g,()=>ns[i++]??'')}}
+  for(const [re,f] of PATS){const m=t.match(re);if(m)return f[LANG](...m.slice(1))}
+  return null;
+}
+function tr(s){
+  if(LANG==='en'||!s)return s;
+  const t=s.trim();if(!t||!/[A-Za-z]/.test(t))return s;
+  let r=trS(t);
+  if(r==null){
+    let any=false;
+    r=t.split(/(\s·\s|(?<=[.!?…])\s+)/).map(p=>{if(!p||/^\s/.test(p))return p;const x=trS(p);if(x!=null){any=true;return x}return p}).join('');
+    if(!any)return s;
+  }
+  return s.replace(t,r);
+}
+const TATTR=['aria-label','placeholder','title'];
+function skipEl(el){return !el||el.closest('script,style,[translate=no]')}
+function trText(n){
+  if(n.__tr!==undefined&&n.data===n.__tr)return;
+  n.__en=n.data;const v=tr(n.__en);n.__tr=v;if(v!==n.data)n.data=v;
+}
+function trAttrs(el){
+  for(const a of TATTR){if(!el.hasAttribute(a))continue;const k='__tr_'+a,ke='__en_'+a,cur=el.getAttribute(a);
+    if(el[k]!==undefined&&cur===el[k])continue;el[ke]=cur;const v=tr(cur);el[k]=v;if(v!==cur)el.setAttribute(a,v)}
+}
+function trTree(root){
+  if(root.nodeType===3){if(!skipEl(root.parentElement))trText(root);return}
+  if(root.nodeType!==1||skipEl(root))return;
+  trAttrs(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode:n=>n.nodeType===1&&n.matches('script,style,[translate=no]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  let n;while(n=w.nextNode()){if(n.nodeType===3)trText(n);else trAttrs(n)}
+}
+function retranslate(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){
+    if(n.nodeType===3){if(n.__en!==undefined&&n.data===n.__tr){n.data=n.__en}n.__tr=undefined;n.__en=undefined}
+    else for(const a of TATTR){if(n['__en_'+a]!==undefined&&n.getAttribute(a)===n['__tr_'+a])n.setAttribute(a,n['__en_'+a]);n['__tr_'+a]=undefined}
+  }
+  trTree(root);
+}
+const i18nMO=new MutationObserver(ms=>{
+  if(LANG==='en')return;
+  for(const m of ms){
+    if(m.type==='childList')m.addedNodes.forEach(trTree);
+    else if(m.type==='characterData'){if(!skipEl(m.target.parentElement))trText(m.target)}
+    else if(m.type==='attributes'&&!skipEl(m.target))trAttrs(m.target);
+  }
+});
+i18nMO.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TATTR});
+function setLang(l){
+  LANG=l;try{localStorage.setItem('pagewise.lang',l)}catch(e){}
+  document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  $('#lang').value=l;retranslate(document.body);
+  const id=location.hash.slice(1);document.title=T[id]?tr(T[id].n)+' · Pagewise':'Pagewise PDF Tools';
+}
+$('#lang').addEventListener('change',e=>setLang(e.target.value));
+
+let CARRY=null,cur=null,files=[],pages=[],pjDoc=null,thumbs=[],dlNS=null,results=[];
 const inp=$('#inp'),drop=$('#drop'),run=$('#run'),st=$('#status'),bar=$('#bar');
 const ready=()=>window.PDFLib&&window.pdfjsLib&&window.JSZip;
 if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -353,6 +576,7 @@ const opt=n=>{const r=document.querySelector(`#opts [name="${n}"]:checked`);if(r
 function route(){
   const id=location.hash.slice(1);
   navMark(id);if(!T[id]){cur=null;clearEditor();clearCrop();$('#home').hidden=false;$('#work').hidden=true;document.title='Pagewise PDF Tools';return}
+  $('#sugg').hidden=true;
   cur=id;const t=T[id];files=[];pages=[];pjDoc=null;clearThumbs();results=[];
   $('#home').hidden=true;$('#work').hidden=false;{const c=gOf(id),w=$('#work');w.style.setProperty('--pri',`var(${c})`);w.style.setProperty('--tint',`color-mix(in srgb,var(${c}) 12%,var(--bg))`)}
   $('#wicon').innerHTML=t.ic;$('#wtitle').textContent=t.n;$('#wdesc').textContent=t.d;
@@ -362,9 +586,12 @@ function route(){
   $('#opts').innerHTML=t.opts||'';run.textContent=t.go;
   $('#orgHint').hidden=id!=='organize';$('#edbar').hidden=!isEd(id);$('#crop').hidden=id!=='crop';clearEditor();clearCrop();$('#sigm').hidden=true;
   if(id==='split')$('#opts').addEventListener('change',syncSplit),syncSplit();
+  if(id==='compress')$('#opts').addEventListener('change',syncComp),syncComp();
   say('');prog(null);$('#results').innerHTML='';draw();
-  document.title=t.n+' · Pagewise';scrollTo(0,0);
+  document.title=tr(t.n)+' · Pagewise';scrollTo(0,0);
+  if(CARRY){const c=CARRY;CARRY=null;addFiles(c)}
 }
+function syncComp(){const n=$('#cnote');if(n)n.textContent=opt('cmode')==='flat'?'Pages are re-drawn as pictures, so text can no longer be selected or searched. Use this for scans when Keep text is not enough.':'Shrinks the photos and scans inside the PDF. Text stays sharp, selectable and searchable.'}
 function syncSplit(){const b=$('#rangeBox');if(b)b.hidden=opt('mode')==='every'}
 addEventListener('hashchange',route);
 
@@ -376,6 +603,7 @@ async function addFiles(list){
   for(const f of arr)files.push({f,id:Math.random().toString(36).slice(2),info:''});
   results=[];$('#results').innerHTML='';say('');draw();
   if(t.acc!=='image/*'&&ready())for(const x of files.filter(x=>!x.info)){
+    if(cur==='unlock'){try{const d=await PDFLib.PDFDocument.load(await x.f.arrayBuffer(),{ignoreEncryption:true});x.info=d.isEncrypted?'Password-protected':'Not password-protected'}catch(e){x.info='Could not be read as a PDF.';x.bad=1}draw();continue}
     try{const d=await openLib(x.f);x.pages=d.getPageCount();x.info=x.pages+(x.pages===1?' page':' pages')}catch(e){x.info=e.message;x.bad=1}
     draw();
   }
@@ -390,7 +618,7 @@ drop.addEventListener('drop',ev=>addFiles(ev.dataTransfer.files));
 
 function draw(){
   const t=T[cur];if(!t)return;
-  $('#list').innerHTML=files.map((x,i)=>`<li><span class="n">${i+1}</span><div><div class="nm">${esc(x.f.name)}</div><div class="meta${x.bad?' bad':''}">${esc(kb(x.f.size))}${x.info?' · '+esc(x.info):''}</div></div><div class="acts">${t.multi?`<button class="ib" data-a="up" data-i="${i}" aria-label="Move up"${i?'':' disabled'}>&uarr;</button><button class="ib" data-a="dn" data-i="${i}" aria-label="Move down"${i<files.length-1?'':' disabled'}>&darr;</button>`:''}<button class="ib" data-a="rm" data-i="${i}" aria-label="Remove">&times;</button></div></li>`).join('');
+  $('#list').innerHTML=files.map((x,i)=>`<li><span class="n">${i+1}</span><div><div class="nm" translate="no">${esc(x.f.name)}</div><div class="meta${x.bad?' bad':''}">${esc(kb(x.f.size))}${x.info?' · '+esc(x.info):''}</div></div><div class="acts">${t.multi?`<button class="ib" data-a="up" data-i="${i}" aria-label="Move up"${i?'':' disabled'}>&uarr;</button><button class="ib" data-a="dn" data-i="${i}" aria-label="Move down"${i<files.length-1?'':' disabled'}>&darr;</button>`:''}<button class="ib" data-a="rm" data-i="${i}" aria-label="Remove">&times;</button></div></li>`).join('');
   const ok=files.filter(x=>!x.bad).length>=(t.min||1)&&!files.some(x=>x.bad)&&(cur!=='organize'||pages.length)&&(!isEd(cur)||ED.pages.length)&&(cur!=='crop'||CR.n);
   run.disabled=!ok;
 }
@@ -405,7 +633,7 @@ $('#list').addEventListener('click',e=>{
 async function openLib(f){
   const b=await f.arrayBuffer();
   try{return await PDFLib.PDFDocument.load(b)}catch(e){
-    if(/encrypt/i.test(e.message))throw Error('Password-protected. Remove the password first.');
+    if(/encrypt/i.test(e.message)){try{return await PDFLib.PDFDocument.load(b,{password:''})}catch(e2){}throw Error('Password-protected. Use Unlock PDF first.')}
     throw Error('Could not be read as a PDF.')}
 }
 async function openJs(f){return pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise}
@@ -738,6 +966,96 @@ $('#cstage').addEventListener('pointermove',e=>{
 });
 ['pointerup','pointercancel'].forEach(t=>$('#cstage').addEventListener(t,()=>{CR.drag=null}));
 
+/* ---------- Smart compression: shrink the pictures inside, keep the text ---------- */
+async function shrinkImages(doc,maxD,q,onp){
+  const ctx=doc.context,N=PDFLib.PDFName.of,{PDFRawStream,PDFArray,PDFRef}=PDFLib;
+  const look=o=>o instanceof PDFRef?ctx.lookup(o):o,num=o=>{o=look(o);return o&&o.asNumber?o.asNumber():0};
+  const all=ctx.enumerateIndirectObjects(),masks=new Set();
+  for(const [,o] of all)if(o instanceof PDFRawStream){const m=o.dict.get(N('SMask'));if(m instanceof PDFRef)masks.add(m.toString())}
+  const imgs=all.filter(([r,o])=>o instanceof PDFRawStream&&look(o.dict.get(N('Subtype')))===N('Image')&&!masks.has(r.toString()));
+  let done=0,k=0;
+  for(const [ref,o] of imgs){
+    onp&&onp(++k/imgs.length);
+    try{
+      const d=o.dict;if(look(d.get(N('ImageMask')))||d.get(N('Decode'))||look(d.get(N('Mask'))) instanceof PDFArray)continue;
+      const W=num(d.get(N('Width'))),H=num(d.get(N('Height')));if(!W||!H||W*H<40000)continue;
+      let fl=look(d.get(N('Filter')));if(fl instanceof PDFArray){if(fl.size()!==1)continue;fl=look(fl.get(0))}
+      let cs=look(d.get(N('ColorSpace'))),ch=0;
+      if(cs===N('DeviceRGB'))ch=3;else if(cs===N('DeviceGray'))ch=1;
+      else if(cs instanceof PDFArray&&look(cs.get(0))===N('ICCBased')){const n=num(look(cs.get(1)).dict.get(N('N')));if(n===1||n===3)ch=n}
+      if(!ch)continue;
+      let bm;
+      if(fl===N('DCTDecode'))bm=await createImageBitmap(new Blob([o.contents],{type:'image/jpeg'}));
+      else if(fl===N('FlateDecode')&&num(d.get(N('BitsPerComponent')))===8){
+        const dp=look(d.get(N('DecodeParms')));if(dp&&dp.get&&num(dp.get(N('Predictor')))>1)continue;
+        const raw=new Uint8Array(await new Response(new Blob([o.contents]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+        if(raw.length<W*H*ch)continue;
+        const id=new ImageData(W,H),px=id.data;
+        for(let i=0,j=0;i<W*H;i++,j+=ch){const t=i*4;if(ch===3){px[t]=raw[j];px[t+1]=raw[j+1];px[t+2]=raw[j+2]}else px[t]=px[t+1]=px[t+2]=raw[j];px[t+3]=255}
+        bm=await createImageBitmap(id);
+      }else continue;
+      const sm=d.get(N('SMask')),sc=sm?1:Math.min(1,maxD/Math.max(W,H)),w=Math.max(1,Math.round(W*sc)),h=Math.max(1,Math.round(H*sc));
+      const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,w,h);g.drawImage(bm,0,0,w,h);bm.close&&bm.close();
+      const jb=new Uint8Array(await (await toBlob(c,'image/jpeg',q)).arrayBuffer());c.width=0;
+      if(jb.length>=o.contents.length*.9)continue;
+      const ns=ctx.stream(jb,{Type:'XObject',Subtype:'Image',Width:w,Height:h,ColorSpace:'DeviceRGB',BitsPerComponent:8,Filter:'DCTDecode'});
+      if(sm)ns.dict.set(N('SMask'),sm);
+      ctx.assign(ref,ns);done++;
+    }catch(e){}
+    if(k%4===0)await tick();
+  }
+  return done;
+}
+
+/* ---------- OCR (loaded only when needed) ---------- */
+const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(Error('load'));document.head.appendChild(e)})}
+const OCR_FAIL='Text recognition could not start. It needs an internet connection the first time to download its language data. If you are using Pagewise inside Claude, open your Pagewise website instead.';
+async function startOCR(langs){
+  try{
+    if(!window.Tesseract)await loadScript(TESS);
+    let tm;const to=new Promise((_,no)=>{tm=setTimeout(()=>no(Error('timeout')),90000)});
+    const w=await Promise.race([Tesseract.createWorker(langs.split('+'),1,{logger:m=>{if(m.status&&/load|initializ/i.test(m.status)&&m.progress!=null)prog(m.progress)}}),to]);
+    clearTimeout(tm);return w;
+  }catch(e){console.error(e);throw Error(OCR_FAIL)}
+}
+
+/* ---------- Preview ---------- */
+let pvUrls=[];
+async function openPreview(r){
+  const box=$('#pvpages');box.innerHTML='';$('#pvn').textContent='';$('#pvm').hidden=false;$('#pvx').focus();
+  try{
+    if(/\.(jpg|png)$/i.test(r.name)){const u=URL.createObjectURL(r.blob);pvUrls.push(u);box.innerHTML=`<img src="${u}" alt="">`;return}
+    const pj=await pdfjsLib.getDocument({data:new Uint8Array(await r.blob.arrayBuffer())}).promise,n=Math.min(pj.numPages,30);
+    if(pj.numPages>30)$('#pvn').textContent=`Showing the first 30 of ${pj.numPages} pages.`;
+    for(let i=1;i<=n;i++){if($('#pvm').hidden)break;const p=await pj.getPage(i),v=p.getViewport({scale:1}),{c}=await render(pj,i,Math.min(2,1400/v.width));
+      const u=URL.createObjectURL(await toBlob(c,'image/jpeg',.85));c.width=0;pvUrls.push(u);const im=document.createElement('img');im.src=u;im.alt='';box.appendChild(im)}
+  }catch(e){$('#pvn').textContent='This file cannot be previewed here. Download it to open it.'}
+}
+function closePreview(){$('#pvm').hidden=true;$('#pvpages').innerHTML='';pvUrls.forEach(u=>URL.revokeObjectURL(u));pvUrls=[]}
+$('#pvx').addEventListener('click',closePreview);
+$('#pvm').addEventListener('click',e=>{if(e.target.id==='pvm')closePreview()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#pvm').hidden){e.stopPropagation();closePreview()}},true);
+
+/* ---------- Home: drop files, get suggestions ---------- */
+let HOLD=[];
+const SUGG=['merge','compress','sign','edit','organize','split','protect','ocr','numbers','watermark','pdf2img','rotate','crop','unlock'];
+function homeFiles(list){
+  const fs=[...list],pdfs=fs.filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name)),imgs=fs.filter(f=>f.type.startsWith('image/'));
+  if(!pdfs.length&&imgs.length){CARRY=imgs;location.hash='img2pdf';return}
+  if(!pdfs.length){$('#sugg').hidden=false;$('#sggt').textContent='Please choose PDF files.';$('#sggc').innerHTML='';return}
+  HOLD=pdfs;const order=pdfs.length>1?SUGG:SUGG.filter(k=>k!=='merge');
+  $('#sggt').textContent=pdfs.length===1?'1 PDF file ready. What do you want to do with it?':`${pdfs.length} PDF files ready. What do you want to do with them?`;
+  $('#sggc').innerHTML=order.map((k,i)=>`<button class="chip${i===0?' main':''}" data-go="${k}">${T[k].n}</button>`).join('');
+  $('#sugg').hidden=false;
+}
+$('#sggc').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;CARRY=HOLD;location.hash=b.dataset.go});
+{const hd=$('#hdrop'),hi=$('#hinp');
+ hi.addEventListener('change',()=>{homeFiles(hi.files);hi.value=''});
+ ['dragenter','dragover'].forEach(t=>hd.addEventListener(t,e=>{e.preventDefault();hd.classList.add('on')}));
+ ['dragleave','drop'].forEach(t=>hd.addEventListener(t,e=>{e.preventDefault();hd.classList.remove('on')}));
+ hd.addEventListener('drop',e=>homeFiles(e.dataTransfer.files));}
+
 async function subset(src,idx){const o=await PDFLib.PDFDocument.create();(await o.copyPages(src,idx)).forEach(p=>o.addPage(p));return o.save()}
 
 const H={
@@ -799,21 +1117,61 @@ const H={
   (await o.copyPages(s,keep.map(p=>p.i))).forEach((p,k)=>{p.setRotation(PDFLib.degrees((p.getRotation().angle+keep[k].rot)%360));o.addPage(p)});
   return [{name:base(files[0].f.name)+'_organized.pdf',data:await o.save()}];
  },
- async rotate(){
-  const s=await openLib(files[0].f),a=+opt('angle');
+ async rotate(f){
+  const s=await openLib(f),a=+opt('angle');
   s.getPages().forEach(p=>p.setRotation(PDFLib.degrees((p.getRotation().angle+a)%360)));
-  return [{name:base(files[0].f.name)+'_rotated.pdf',data:await s.save()}];
+  return [{name:base(f.name)+'_rotated.pdf',data:await s.save()}];
  },
- async compress(){
-  const f=files[0].f,[sc,q]={light:[2,.75],balanced:[1.5,.6],strong:[1.1,.45]}[opt('level')];
-  const pj=await openJs(f),o=await PDFLib.PDFDocument.create(),n=pj.numPages;
-  for(let i=1;i<=n;i++){
-   const {c,w,h}=await render(pj,i,sc);const img=await o.embedJpg(await (await toBlob(c,'image/jpeg',q)).arrayBuffer());c.width=0;
-   o.addPage([w,h]).drawImage(img,{x:0,y:0,width:w,height:h});prog(i/n);say(`Compressing page ${i} of ${n}…`);
+ async compress(f){
+  const lv=opt('level');let data;
+  if(opt('cmode')==='smart'){
+   const s=await openLib(f),[md,q]={light:[2200,.8],balanced:[1600,.66],strong:[1100,.5]}[lv];
+   await shrinkImages(s,md,q,x=>prog(x));data=await s.save({useObjectStreams:true});
+  }else{
+   const [sc,q]={light:[2,.75],balanced:[1.5,.6],strong:[1.1,.45]}[lv];
+   const pj=await openJs(f),o=await PDFLib.PDFDocument.create(),n=pj.numPages;
+   for(let i=1;i<=n;i++){
+    const {c,w,h}=await render(pj,i,sc);const img=await o.embedJpg(await (await toBlob(c,'image/jpeg',q)).arrayBuffer());c.width=0;
+    o.addPage([w,h]).drawImage(img,{x:0,y:0,width:w,height:h});prog(i/n);say(`Compressing page ${i} of ${n}…`);
+   }
+   data=await o.save({useObjectStreams:true});
   }
-  const data=await o.save({useObjectStreams:true});
-  const pct=Math.round((1-data.length/f.size)*100);
-  return Object.assign([{name:base(f.name)+'_compressed.pdf',data}],{msg:pct>0?`Done. ${kb(f.size)} down to ${kb(data.length)}, ${pct}% smaller.`:`Done, but the result (${kb(data.length)}) is not smaller than the original (${kb(f.size)}). This file is already compact, so keep the original or try Strong.`});
+  return [{name:base(f.name)+'_compressed.pdf',data,sz:[f.size,data.length]}];
+ },
+ async ocr(){
+  const f=files[0].f,langs=opt('olang');
+  say('Loading text recognition…');
+  const worker=await startOCR(langs);
+  try{
+   const pj=await openJs(f),s=await openLib(f),ps=s.getPages(),n=pj.numPages,texts=[];
+   for(let i=1;i<=n;i++){
+    say(`Recognizing text on page ${i} of ${n}…`);prog((i-1)/n);
+    const p0=await pj.getPage(i),v=p0.getViewport({scale:1}),{c}=await render(pj,i,Math.min(3,2600/Math.max(v.width,v.height)));
+    const {data}=await worker.recognize(c,{pdfTitle:'OCR',pdfTextOnly:true},{text:true,pdf:true});c.width=0;
+    texts.push(data.text.trim());
+    const tp=await PDFLib.PDFDocument.load(new Uint8Array(data.pdf)),[emb]=await s.embedPdf(tp,[0]);
+    const p=ps[i-1],{W,H:PH,rot,map}=frame(p),[x,y]=map(0,0);
+    p.drawPage(emb,{x,y,width:W,height:PH,rotate:PDFLib.degrees(rot)});
+   }
+   prog(1);
+   const txt=texts.map((t,i)=>(n>1?`--- Page ${i+1} ---\n`:'')+t).join('\n\n');
+   return [{name:base(f.name)+'_searchable.pdf',data:await s.save()},{name:base(f.name)+'_text.txt',data:new Blob(['\ufeff'+txt],{type:'text/plain'})}];
+  }finally{worker.terminate().catch(()=>{})}
+ },
+ async protect(f){
+  const a=opt('ppw')||'',b=opt('ppw2')||'';
+  if(a.length<4)throw Error('Use a password of at least 4 characters.');
+  if(a!==b)throw Error('The two passwords do not match.');
+  const s=await openLib(f),np=opt('pnoprint'),nc=opt('pnocopy'),ne=opt('pnoedit');
+  const owner=(np||nc||ne)?Array.from(crypto.getRandomValues(new Uint8Array(18)),x=>x.toString(16).padStart(2,'0')).join(''):a;
+  s.encrypt({userPassword:a,ownerPassword:owner,permissions:{printing:np?false:'highResolution',copying:!nc,contentAccessibility:true,modifying:!ne,annotating:!ne,fillingForms:!ne,documentAssembly:!ne}});
+  return [{name:base(f.name)+'_protected.pdf',data:await s.save(),locked:1}];
+ },
+ async unlock(f){
+  const pw=opt('upw')||'',b=await f.arrayBuffer();let s;
+  try{s=await PDFLib.PDFDocument.load(b,{password:pw})}
+  catch(e){if(/password|encrypt/i.test(e.message))throw Error(pw?'That password is not correct.':'This file needs its password. Type it in the Password box.');throw Error('Could not be read as a PDF.')}
+  return [{name:base(f.name)+'_unlocked.pdf',data:await s.save()}];
  },
  async img2pdf(){
   const o=await PDFLib.PDFDocument.create(),size=opt('size'),m=+opt('margin');
@@ -836,8 +1194,8 @@ const H={
   for(let i=1;i<=n;i++){const {c}=await render(pj,i,sc);out.push({name:`${b}_page-${i}.${fmt}`,data:await toBlob(c,fmt==='png'?'image/png':'image/jpeg',.9)});c.width=0;prog(i/n);say(`Rendering page ${i} of ${n}…`)}
   return out;
  },
- async numbers(){
-  const s=await openLib(files[0].f),font=await s.embedFont(PDFLib.StandardFonts.Helvetica),ps=s.getPages(),N=ps.length;
+ async numbers(f){
+  const s=await openLib(f),font=await s.embedFont(PDFLib.StandardFonts.Helvetica),ps=s.getPages(),N=ps.length;
   const pos=opt('pos'),fmt=opt('fmt'),start=parseInt(opt('start'))||0,skip=opt('skip'),fs=11,mg=28;
   const total=start+N-1-(skip?1:0);
   ps.forEach((p,k)=>{
@@ -847,11 +1205,11 @@ const H={
    const dx=pos[1]==='l'?mg:pos[1]==='r'?W-mg-tw:(W-tw)/2,dy=pos[0]==='b'?mg-4:H-mg-fs+4;
    const [x,y]=map(dx,dy);p.drawText(txt,{x,y,size:fs,font,color:PDFLib.rgb(.2,.2,.2),rotate:PDFLib.degrees(rot)});
   });
-  return [{name:base(files[0].f.name)+'_numbered.pdf',data:await s.save()}];
+  return [{name:base(f.name)+'_numbered.pdf',data:await s.save()}];
  },
- async watermark(){
+ async watermark(f){
   const text=(opt('wtext')||'').trim();if(!text)throw Error('Type the watermark text first.');
-  const s=await openLib(files[0].f),fs=+opt('wsize'),op=+opt('wop')/100,ang=+opt('wang');
+  const s=await openLib(f),fs=+opt('wsize'),op=+opt('wop')/100,ang=+opt('wang');
   const c=document.createElement('canvas'),g=c.getContext('2d'),F='700 200px Inter, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif';
   g.font=F;const tw=Math.ceil(g.measureText(text).width);c.width=tw+40;c.height=260;
   g.font=F;g.fillStyle=opt('wcol');g.textBaseline='alphabetic';g.fillText(text,20,200);
@@ -861,7 +1219,7 @@ const H={
    const th=(ang+rot)*Math.PI/180,[cx,cy]=map(W/2,H/2),co=Math.cos(th),si=Math.sin(th);
    p.drawImage(img,{x:cx-(iw/2*co-ih/2*si),y:cy-(iw/2*si+ih/2*co),width:iw,height:ih,rotate:PDFLib.degrees(ang+rot),opacity:op});
   }
-  return [{name:base(files[0].f.name)+'_watermarked.pdf',data:await s.save()}];
+  return [{name:base(f.name)+'_watermarked.pdf',data:await s.save()}];
  }
 };
 
@@ -869,20 +1227,34 @@ run.addEventListener('click',async()=>{
   if(!ready()){say('The PDF engine did not load. Check your connection and reload the page.','err');return}
   run.disabled=true;say('Working…');prog(0);$('#results').innerHTML='';
   try{
-   let out=await H[cur]();const msg=out.msg;
+   let out;
+   if(BATCH.has(cur)){out=[];for(const [k,x] of files.entries()){if(files.length>1)say(`File ${k+1} of ${files.length}…`);out.push(...await H[cur](x.f));await tick()}}
+   else out=await H[cur]();
+   let msg=out.msg;
    results=out.map(r=>({...r,blob:r.data instanceof Blob?r.data:new Blob([r.data],{type:'application/pdf'})}));
+   const S=results.filter(r=>r.sz);
+   if(S.length){const a=S.reduce((t,r)=>t+r.sz[0],0),b=S.reduce((t,r)=>t+r.sz[1],0),pct=Math.round((1-b/a)*100);
+    msg=pct>0?`Done. ${kb(a)} down to ${kb(b)}, ${pct}% smaller.`:`Done, but the result (${kb(b)}) is not smaller than the original (${kb(a)}). This file is already compact. Keep the original, or try Strong or Pages as images.`}
    if(results.length>1){say('Packing a zip…');const z=new JSZip();results.forEach(r=>z.file(r.name,r.blob));
-    const zb=await z.generateAsync({type:'blob'},m=>prog(m.percent/100));const nm=base(files[0].f.name)+(cur==='pdf2img'?'_images.zip':'_split.zip');
+    const zb=await z.generateAsync({type:'blob'},m=>prog(m.percent/100));const nm=files.length>1?'pagewise_files.zip':base(files[0].f.name)+(cur==='pdf2img'?'_images.zip':cur==='ocr'?'_ocr.zip':'_split.zip');
     results.unshift({name:nm,blob:zb,zip:1})}
    showResults();say(msg||(results.length>1?`Done. ${results.length-1} files ready.`:'Done. Your file is ready.'),'ok');
   }catch(e){console.error(e);say(e.message||'Something went wrong with this file.','err')}
   prog(null);run.disabled=false;
 });
+const canPv=r=>!r.zip&&!r.locked&&/\.(pdf|jpg|png)$/i.test(r.name);
+const pdfOut=()=>results.filter(r=>!r.zip&&!r.locked&&/\.pdf$/i.test(r.name));
+const NEXT=['compress','sign','edit','merge','protect','numbers','watermark','organize','split','ocr','pdf2img','rotate','crop'];
 function showResults(){
-  const shown=results.slice(0,61);
-  $('#results').innerHTML=shown.map((r,i)=>`<div class="r"><div><b>${esc(r.name)}</b><small>${esc(kb(r.blob.size))}${r.zip?' · all files':''}</small></div><button class="dl${i===0?' main':''}" data-i="${i}">${r.zip?'Download all':'Download'}</button></div>`).join('')+(results.length>61?`<p class="note">Showing the first 60 files. The zip holds all of them.</p>`:'');
+  const shown=results.slice(0,61),po=pdfOut();
+  $('#results').innerHTML=shown.map((r,i)=>`<div class="r"><div><b translate="no">${esc(r.name)}</b><small>${esc(kb(r.blob.size))}${r.zip?' · all files':''}</small></div><div class="ra">${canPv(r)?`<button class="pvb" data-p="${i}">Preview</button>`:''}<button class="dl${i===0?' main':''}" data-i="${i}">${r.zip?'Download all':'Download'}</button></div></div>`).join('')
+   +(results.length>61?`<p class="note">Showing the first 60 files. The zip holds all of them.</p>`:'')
+   +(po.length?`<div class="cont"><b>Continue with</b><div class="chips">${NEXT.filter(k=>k!==cur).map(k=>`<button class="chip" data-next="${k}">${T[k].n}</button>`).join('')}</div></div>`:'');
 }
 $('#results').addEventListener('click',async e=>{
+  const nx=e.target.closest('[data-next]');
+  if(nx){CARRY=pdfOut().map(r=>new File([r.blob],r.name,{type:'application/pdf'}));location.hash=nx.dataset.next;return}
+  const pv=e.target.closest('.pvb');if(pv){openPreview(results[+pv.dataset.p]);return}
   const b=e.target.closest('.dl');if(!b)return;const r=results[+b.dataset.i];
   if(dlNS){try{await dlNS.save({filename:r.name,data:r.blob});say('Saved '+r.name+'.','ok')}catch(err){
     if(err&&err.code==='declined')return;if(err&&err.code==='rate_limited'){say('Another download is waiting for your confirmation.','err');return}
@@ -891,6 +1263,7 @@ $('#results').addEventListener('click',async e=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(r.blob);a.download=r.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 });
 
+if(LANG!=='en')setLang(LANG);
 if(!ready())say('The PDF engine did not load. Check your connection and reload.','err');
 route();
 setTimeout(()=>{if(!dlNS)getDl()},1500);
@@ -921,6 +1294,7 @@ async function desk(){
   }catch(e){}
 }
 desk();setTimeout(desk,1500);
+if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 }
 </script>
 </body>

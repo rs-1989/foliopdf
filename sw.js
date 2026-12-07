@@ -1,5 +1,5 @@
-/* Pagewise offline support: keeps the app and its PDF engines on this device */
-const CACHE = 'pagewise-v4';
+/* Folio PDF offline support: keeps the app and its PDF engines on this device */
+const CACHE = 'folio-v5';
 const CORE = [
   './', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png',

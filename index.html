@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pagewise PDF Tools</title>
+<title>Folio PDF</title>
 <meta name="theme-color" content="#0b4452">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pagewise">
+<meta name="apple-mobile-web-app-title" content="Folio PDF">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -40,7 +40,7 @@ button,input,select{font:inherit;color:inherit}
 <style>
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100%}
 .side{padding-top:max(22px,env(safe-area-inset-top))!important;background:radial-gradient(120% 50% at 100% 0,rgb(75 198 226/.45),transparent 70%),linear-gradient(180deg,#0f5a6c,#0a3640);border-inline-end:1px solid #0a3640;color:#e6f4f7;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:22px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:#fff;text-decoration:none;padding:0 8px;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;white-space:nowrap;color:#fff;text-decoration:none;padding:0 8px;letter-spacing:-.01em}
 .brand svg{width:32px;height:32px;flex:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .lang{flex:none;min-height:36px;padding:0 6px;border-radius:8px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.1);color:#fff;font-size:14px;cursor:pointer}
@@ -75,7 +75,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <div class="shell">
 <nav class="side" aria-label="Tools">
-  <div class="top"><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="18" height="23" rx="3" fill="#4bc6e2"/><rect x="4" y="7" width="18" height="23" rx="3" fill="#fff"/><path d="M8.5 15h9M8.5 19.5h9M8.5 24h5" stroke="#136b7f" stroke-width="2.4" stroke-linecap="round"/></svg>Pagewise</a><select class="lang" id="lang" aria-label="Language" translate="no"><option value="en">EN</option><option value="ar">عربي</option><option value="fr">FR</option></select></div>
+  <div class="top"><a class="brand" href="#"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="9" y="3" width="18" height="23" rx="3" fill="#4bc6e2"/><rect x="4" y="7" width="18" height="23" rx="3" fill="#fff"/><path d="M8.5 15h9M8.5 19.5h9M8.5 24h5" stroke="#136b7f" stroke-width="2.4" stroke-linecap="round"/></svg>Folio PDF</a><select class="lang" id="lang" aria-label="Language" translate="no"><option value="en">EN</option><option value="ar">عربي</option><option value="fr">FR</option></select></div>
   <div id="nav"></div>
   <div class="sfoot"><span class="priv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Files are processed on this device and never uploaded.</span><button class="inst" id="inst" hidden>Install as desktop app</button></div>
 </nav>
@@ -114,7 +114,7 @@ button,input,select{font:inherit;color:inherit}
 .chip:hover{border-color:var(--g1);color:var(--g1)}
 .chip.main{background:var(--g1);border-color:var(--g1);color:#fff}
 </style>
-  <label class="hdrop" id="hdrop"><input type="file" id="hinp" multiple hidden accept="application/pdf,.pdf,image/*"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></span><span><b>Drop files here to start</b><small>Or click to choose. Pagewise suggests the right tools.</small></span></label>
+  <label class="hdrop" id="hdrop"><input type="file" id="hinp" multiple hidden accept="application/pdf,.pdf,image/*"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4M7 9l5-5 5 5M5 20h14"/></svg></span><span><b>Drop files here to start</b><small>Or click to choose. Folio PDF suggests the right tools.</small></span></label>
   <div class="sugg" id="sugg" hidden><p id="sggt"></p><div class="chips" id="sggc"></div></div>
   <div id="grid"></div>
 </div></section>
@@ -269,7 +269,7 @@ button,input,select{font:inherit;color:inherit}
 .foot{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 </style>
-<footer class="band foot"><div class="wrap"><span>Pagewise runs entirely in your browser. Your files never leave this device.</span><span translate="no">pdf-lib · PDF.js · Tesseract</span></div></footer>
+<footer class="band foot"><div class="wrap"><span>Folio PDF runs entirely in your browser. Your files never leave this device.</span><span translate="no">pdf-lib · PDF.js · Tesseract</span></div></footer>
 </div>
 </div>
 
@@ -357,7 +357,7 @@ const T={
   opts:`<div class="opt"><label for="ppw">Password</label><input type="password" id="ppw" name="ppw" autocomplete="new-password"></div>
   <div class="opt"><label for="ppw2">Type it again</label><input type="password" id="ppw2" name="ppw2" autocomplete="new-password"></div>
   <div class="opt"><span class="lab">Also block</span><label class="chk"><input type="checkbox" name="pnoprint"> Printing</label><label class="chk"><input type="checkbox" name="pnocopy"> Copying text</label><label class="chk"><input type="checkbox" name="pnoedit"> Editing</label></div>
-  <p class="note">Uses strong AES-256 encryption. Keep the password safe: nobody, including Pagewise, can recover it.</p>`},
+  <p class="note">Uses strong AES-256 encryption. Keep the password safe: nobody, including Folio PDF, can recover it.</p>`},
  unlock:{n:'Unlock PDF',d:'Remove the password and printing or copying limits from PDFs you can open.',acc:PDF,multi:1,go:'Unlock PDF',ic:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/>'),
   opts:`<div class="opt"><label for="upw">Password</label><input type="password" id="upw" name="upw" autocomplete="current-password"></div>
   <p class="note">Leave it empty for files that open without a password but block printing or copying.</p>`},
@@ -397,7 +397,7 @@ const L10N=[
 ['What do you need to do with your PDF?','ماذا تريد أن تفعل بملف PDF؟','Que voulez-vous faire avec votre PDF ?'],
 ['Pick a tool. Everything runs on this device, so your files stay private and nothing waits on an upload.','اختر أداة. كل شيء يعمل على هذا الجهاز، لذلك تبقى ملفاتك خاصة ولا داعي لانتظار أي رفع.','Choisissez un outil. Tout fonctionne sur cet appareil : vos fichiers restent privés et rien n’attend un envoi.'],
 ['Drop files here to start','أفلت الملفات هنا للبدء','Déposez vos fichiers ici pour commencer'],
-['Or click to choose. Pagewise suggests the right tools.','أو انقر للاختيار. سيقترح Pagewise الأدوات المناسبة.','Ou cliquez pour choisir. Pagewise vous propose les bons outils.'],
+['Or click to choose. Folio PDF suggests the right tools.','أو انقر للاختيار. سيقترح Folio PDF الأدوات المناسبة.','Ou cliquez pour choisir. Folio PDF vous propose les bons outils.'],
 ['1 PDF file ready. What do you want to do with it?','ملف PDF واحد جاهز. ماذا تريد أن تفعل به؟','1 fichier PDF prêt. Que voulez-vous en faire ?'],
 ['# PDF files ready. What do you want to do with them?','# ملفات PDF جاهزة. ماذا تريد أن تفعل بها؟','# fichiers PDF prêts. Que voulez-vous en faire ?'],
 ['Please choose PDF files.','يرجى اختيار ملفات PDF.','Veuillez choisir des fichiers PDF.'],
@@ -436,10 +436,10 @@ const L10N=[
 ['Recognizing text on page # of #…','جارٍ التعرّف على نص الصفحة # من #…','Reconnaissance du texte, page # sur #…'],
 ['Text recognition could not start.','تعذّر بدء التعرّف على النص.','La reconnaissance de texte n’a pas pu démarrer.'],
 ['It needs an internet connection the first time to download its language data.','تحتاج إلى اتصال بالإنترنت في المرة الأولى لتنزيل بيانات اللغة.','Une connexion internet est nécessaire la première fois pour télécharger les données de langue.'],
-['If you are using Pagewise inside Claude, open your Pagewise website instead.','إذا كنت تستخدم Pagewise داخل Claude، فافتح موقع Pagewise الخاص بك بدلًا من ذلك.','Si vous utilisez Pagewise dans Claude, ouvrez plutôt votre site Pagewise.'],
+['If you are using Folio PDF inside Claude, open your Folio PDF website instead.','إذا كنت تستخدم Folio PDF داخل Claude، فافتح موقع Folio PDF الخاص بك بدلًا من ذلك.','Si vous utilisez Folio PDF dans Claude, ouvrez plutôt votre site Folio PDF.'],
 ['Protect PDF','حماية PDF','Protéger PDF'],['Lock PDFs with a password and block printing, copying or editing.','اقفل ملفات PDF بكلمة مرور وامنع الطباعة أو النسخ أو التعديل.','Verrouillez vos PDF par mot de passe et bloquez l’impression, la copie ou la modification.'],
 ['Password','كلمة المرور','Mot de passe'],['Type it again','أعد كتابتها','Retapez-le'],['Also block','امنع أيضًا','Bloquer aussi'],['Printing','الطباعة','L’impression'],['Copying text','نسخ النص','La copie du texte'],['Editing','التعديل','La modification'],
-['Uses strong AES-256 encryption. Keep the password safe: nobody, including Pagewise, can recover it.','يستخدم تشفيرًا قويًا AES-256. احتفظ بكلمة المرور في مكان آمن: لا يمكن لأحد، ولا حتى Pagewise، استعادتها.','Chiffrement AES-256. Conservez le mot de passe : personne, pas même Pagewise, ne peut le récupérer.'],
+['Uses strong AES-256 encryption. Keep the password safe: nobody, including Folio PDF, can recover it.','يستخدم تشفيرًا قويًا AES-256. احتفظ بكلمة المرور في مكان آمن: لا يمكن لأحد، ولا حتى Folio PDF، استعادتها.','Chiffrement AES-256. Conservez le mot de passe : personne, pas même Folio PDF, ne peut le récupérer.'],
 ['Use a password of at least 4 characters.','استخدم كلمة مرور من 4 أحرف على الأقل.','Utilisez un mot de passe d’au moins 4 caractères.'],
 ['The two passwords do not match.','كلمتا المرور غير متطابقتين.','Les deux mots de passe ne correspondent pas.'],
 ['Unlock PDF','فتح قفل PDF','Déverrouiller PDF'],['Remove the password and printing or copying limits from PDFs you can open.','أزل كلمة المرور وقيود الطباعة أو النسخ من الملفات التي يمكنك فتحها.','Supprimez le mot de passe et les limites d’impression ou de copie des PDF que vous pouvez ouvrir.'],
@@ -469,7 +469,7 @@ const L10N=[
 ['Reset box','إعادة ضبط المربع','Réinitialiser'],['Page # of #','الصفحة # من #','Page # sur #'],
 ['Your signature','توقيعك','Votre signature'],['Tap a saved signature to place it.','انقر على توقيع محفوظ لوضعه.','Touchez une signature enregistrée pour la placer.'],['Type','كتابة','Saisir'],['Type your name','اكتب اسمك','Saisissez votre nom'],['Clear','مسح','Effacer'],
 ['Remember this signature on this device','احفظ هذا التوقيع على هذا الجهاز','Mémoriser cette signature sur cet appareil'],['Use signature','استخدام التوقيع','Utiliser la signature'],
-['Pagewise runs entirely in your browser. Your files never leave this device.','يعمل Pagewise بالكامل داخل متصفحك. لا تغادر ملفاتك هذا الجهاز أبدًا.','Pagewise fonctionne entièrement dans votre navigateur. Vos fichiers ne quittent jamais cet appareil.'],
+['Folio PDF runs entirely in your browser. Your files never leave this device.','يعمل Folio PDF بالكامل داخل متصفحك. لا تغادر ملفاتك هذا الجهاز أبدًا.','Folio PDF fonctionne entièrement dans votre navigateur. Vos fichiers ne quittent jamais cet appareil.'],
 ['Download','تنزيل','Télécharger'],['Download all','تنزيل الكل','Tout télécharger'],['Preview','معاينة','Aperçu'],['Continue with','متابعة باستخدام','Continuer avec'],
 ['Showing the first 30 of # pages.','عرض أول 30 من أصل # صفحة.','Affichage des 30 premières pages sur #.'],['This file cannot be previewed here.','لا يمكن معاينة هذا الملف هنا.','Ce fichier ne peut pas être prévisualisé ici.'],['Download it to open it.','نزّله لفتحه.','Téléchargez-le pour l’ouvrir.'],
 ['Showing the first 60 files.','عرض أول 60 ملفًا.','Affichage des 60 premiers fichiers.'],['The zip holds all of them.','ملف zip يحتوي عليها كلها.','Le zip les contient tous.'],
@@ -558,7 +558,7 @@ function setLang(l){
   LANG=l;try{localStorage.setItem('pagewise.lang',l)}catch(e){}
   document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
   $('#lang').value=l;retranslate(document.body);
-  const id=location.hash.slice(1);document.title=T[id]?tr(T[id].n)+' · Pagewise':'Pagewise PDF Tools';
+  const id=location.hash.slice(1);document.title=T[id]?tr(T[id].n)+' · Folio PDF':'Folio PDF';
 }
 $('#lang').addEventListener('change',e=>setLang(e.target.value));
 
@@ -575,7 +575,7 @@ const opt=n=>{const r=document.querySelector(`#opts [name="${n}"]:checked`);if(r
 
 function route(){
   const id=location.hash.slice(1);
-  navMark(id);if(!T[id]){cur=null;clearEditor();clearCrop();$('#home').hidden=false;$('#work').hidden=true;document.title='Pagewise PDF Tools';return}
+  navMark(id);if(!T[id]){cur=null;clearEditor();clearCrop();$('#home').hidden=false;$('#work').hidden=true;document.title='Folio PDF';return}
   $('#sugg').hidden=true;
   cur=id;const t=T[id];files=[];pages=[];pjDoc=null;clearThumbs();results=[];
   $('#home').hidden=true;$('#work').hidden=false;{const c=gOf(id),w=$('#work');w.style.setProperty('--pri',`var(${c})`);w.style.setProperty('--tint',`color-mix(in srgb,var(${c}) 12%,var(--bg))`)}
@@ -588,7 +588,7 @@ function route(){
   if(id==='split')$('#opts').addEventListener('change',syncSplit),syncSplit();
   if(id==='compress')$('#opts').addEventListener('change',syncComp),syncComp();
   say('');prog(null);$('#results').innerHTML='';draw();
-  document.title=tr(t.n)+' · Pagewise';scrollTo(0,0);
+  document.title=tr(t.n)+' · Folio PDF';scrollTo(0,0);
   if(CARRY){const c=CARRY;CARRY=null;addFiles(c)}
 }
 function syncComp(){const n=$('#cnote');if(n)n.textContent=opt('cmode')==='flat'?'Pages are re-drawn as pictures, so text can no longer be selected or searched. Use this for scans when Keep text is not enough.':'Shrinks the photos and scans inside the PDF. Text stays sharp, selectable and searchable.'}
@@ -1010,7 +1010,7 @@ async function shrinkImages(doc,maxD,q,onp){
 /* ---------- OCR (loaded only when needed) ---------- */
 const TESS='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
 function loadScript(src){return new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=()=>no(Error('load'));document.head.appendChild(e)})}
-const OCR_FAIL='Text recognition could not start. It needs an internet connection the first time to download its language data. If you are using Pagewise inside Claude, open your Pagewise website instead.';
+const OCR_FAIL='Text recognition could not start. It needs an internet connection the first time to download its language data. If you are using Folio PDF inside Claude, open your Folio PDF website instead.';
 async function startOCR(langs){
   try{
     if(!window.Tesseract)await loadScript(TESS);
@@ -1236,7 +1236,7 @@ run.addEventListener('click',async()=>{
    if(S.length){const a=S.reduce((t,r)=>t+r.sz[0],0),b=S.reduce((t,r)=>t+r.sz[1],0),pct=Math.round((1-b/a)*100);
     msg=pct>0?`Done. ${kb(a)} down to ${kb(b)}, ${pct}% smaller.`:`Done, but the result (${kb(b)}) is not smaller than the original (${kb(a)}). This file is already compact. Keep the original, or try Strong or Pages as images.`}
    if(results.length>1){say('Packing a zip…');const z=new JSZip();results.forEach(r=>z.file(r.name,r.blob));
-    const zb=await z.generateAsync({type:'blob'},m=>prog(m.percent/100));const nm=files.length>1?'pagewise_files.zip':base(files[0].f.name)+(cur==='pdf2img'?'_images.zip':cur==='ocr'?'_ocr.zip':'_split.zip');
+    const zb=await z.generateAsync({type:'blob'},m=>prog(m.percent/100));const nm=files.length>1?'folio_files.zip':base(files[0].f.name)+(cur==='pdf2img'?'_images.zip':cur==='ocr'?'_ocr.zip':'_split.zip');
     results.unshift({name:nm,blob:zb,zip:1})}
    showResults();say(msg||(results.length>1?`Done. ${results.length-1} files ready.`:'Done. Your file is ready.'),'ok');
   }catch(e){console.error(e);say(e.message||'Something went wrong with this file.','err')}

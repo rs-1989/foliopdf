@@ -336,7 +336,7 @@ const T={
  edit:{n:'Edit PDF',d:'Add text, signatures, highlights, boxes and images, or white out parts of a page.',acc:PDF,go:'Save edited PDF',ic:I(doc+'<path d="M9 17l1-3 6-6 2 2-6 6z"/>'),
   opts:'<p class="note">Existing text in a PDF cannot be retyped directly. To change a word, cover it with Whiteout, then add new Text on top. Double-click a text box to edit it, and drag the corner dot to resize.</p>'},
  sign:{n:'Fill & sign',d:'Sign documents with a saved signature, and add the date, ticks or text.',acc:PDF,go:'Save signed PDF',ic:I(doc+'<path d="M8 17c1.5-3 2.5-3 3-1.5s1.5 1.5 2.5-.5 2-2 3.5-.5"/>'),
-  opts:`<div class="opt"><span class="lab">Add to the page</span><div class="stamps"><button class="stp main" data-s="sig">Signature</button><button class="stp" data-s="date">Today's date</button><button class="stp" data-s="tick">Tick &#10003;</button><button class="stp" data-s="cross">Cross &#10007;</button><button class="stp" data-s="text">Text</button></div></div><p class="note">Pick an item, then tap the page where it goes. Drag to move it and use the corner dot to resize. Signatures you save stay on this device only.</p>`},
+  opts:`<div class="opt"><span class="lab">Place on</span>${seg('sall',[['one','This page only'],['all','All pages']],'one')}</div><div class="opt"><span class="lab">Add to the page</span><div class="stamps"><button class="stp main" data-s="sig">Signature</button><button class="stp" data-s="date">Today's date</button><button class="stp" data-s="tick">Tick &#10003;</button><button class="stp" data-s="cross">Cross &#10007;</button><button class="stp" data-s="text">Text</button></div></div><p class="note">Pick an item, then tap the page where it goes. Drag to move it and use the corner dot to resize. Signatures you save stay on this device only.</p><button class="stp" id="copyall" disabled>Copy selected item to all pages</button>`},
  crop:{n:'Crop PDF',d:'Trim the margins off every page, or off a single page.',acc:PDF,go:'Crop PDF',ic:I('<path d="M6 2v16h16M2 6h16v16"/>'),
   opts:`<div class="opt"><span class="lab">Apply crop to</span>${seg('cwhich',[['all','All pages'],['one','This page only']],'all')}</div><p class="note" id="csize"></p><p class="note">Drag the corners of the box on the page. Use the arrows to check other pages.</p>`},
  split:{n:'Split PDF',d:'Pull out page ranges as new files, or give every page its own file.',acc:PDF,go:'Split PDF',ic:I('<path d="M4 3h7v18H4zM15 3h5v18h-5zM13 2v20" stroke-dasharray="2 2"/>'),
@@ -410,7 +410,10 @@ const L10N=[
 ['Edit PDF','تحرير PDF','Modifier PDF'],['Add text, signatures, highlights, boxes and images, or white out parts of a page.','أضف نصًا وتوقيعات وتظليلًا ومربعات وصورًا، أو امسح أجزاء من الصفحة.','Ajoutez du texte, des signatures, du surlignage, des cadres et des images, ou masquez des zones.'],['Save edited PDF','حفظ الملف المعدَّل','Enregistrer le PDF modifié'],
 ['Existing text in a PDF cannot be retyped directly. To change a word, cover it with Whiteout, then add new Text on top. Double-click a text box to edit it, and drag the corner dot to resize.','لا يمكن إعادة كتابة النص الموجود في ملف PDF مباشرة. لتغيير كلمة، غطِّها بأداة الطمس ثم أضف نصًا جديدًا فوقها. انقر مرتين على مربع النص لتعديله، واسحب نقطة الزاوية لتغيير الحجم.','Le texte existant d’un PDF ne peut pas être retapé directement. Pour changer un mot, masquez-le avec Effaceur puis ajoutez un Texte par-dessus. Double-cliquez sur un texte pour le modifier et faites glisser le point d’angle pour le redimensionner.'],
 ['Fill & sign','تعبئة وتوقيع','Remplir et signer'],['Sign documents with a saved signature, and add the date, ticks or text.','وقّع المستندات بتوقيع محفوظ، وأضف التاريخ وعلامات الصح أو النص.','Signez avec une signature enregistrée et ajoutez la date, des coches ou du texte.'],['Save signed PDF','حفظ الملف الموقّع','Enregistrer le PDF signé'],
-['Add to the page','إضافة إلى الصفحة','Ajouter à la page'],['Signature','التوقيع','Signature'],["Today's date",'تاريخ اليوم','Date du jour'],['Tick ✓','علامة صح ✓','Coche ✓'],['Cross ✗','علامة خطأ ✗','Croix ✗'],['Text','نص','Texte'],
+['Add to the page','إضافة إلى الصفحة','Ajouter à la page'],['Place on','الوضع على','Placer sur'],
+['Copy selected item to all pages','نسخ العنصر المحدد إلى كل الصفحات','Copier l’élément sélectionné sur toutes les pages'],
+['Placed on all # pages.','تمت الإضافة على كل الصفحات (#).','Placé sur les # pages.'],['Copied to # more pages.','تم النسخ إلى # صفحات أخرى.','Copié sur # autres pages.'],
+['Select an item on the page first.','حدّد عنصرًا على الصفحة أولًا.','Sélectionnez d’abord un élément sur la page.'],['Signature','التوقيع','Signature'],["Today's date",'تاريخ اليوم','Date du jour'],['Tick ✓','علامة صح ✓','Coche ✓'],['Cross ✗','علامة خطأ ✗','Croix ✗'],['Text','نص','Texte'],
 ['Pick an item, then tap the page where it goes. Drag to move it and use the corner dot to resize. Signatures you save stay on this device only.','اختر عنصرًا ثم انقر على مكانه في الصفحة. اسحبه لتحريكه واستخدم نقطة الزاوية لتغيير حجمه. التوقيعات المحفوظة تبقى على هذا الجهاز فقط.','Choisissez un élément puis touchez la page à l’endroit voulu. Faites-le glisser pour le déplacer et utilisez le point d’angle pour le redimensionner. Les signatures enregistrées restent sur cet appareil.'],
 ['Crop PDF','قص PDF','Rogner PDF'],['Trim the margins off every page, or off a single page.','قص الهوامش من كل الصفحات أو من صفحة واحدة.','Rognez les marges de toutes les pages ou d’une seule page.'],
 ['Apply crop to','تطبيق القص على','Appliquer à'],['All pages','كل الصفحات','Toutes les pages'],['This page only','هذه الصفحة فقط','Cette page seulement'],
@@ -763,7 +766,7 @@ function syncBar(){
   $('#edfont').hidden=!isText;
   $('#edfont [data-f=serif]').setAttribute('aria-pressed',it&&isText?it.serif:ED.serif);
   $('#edfont [data-f=b]').setAttribute('aria-pressed',it&&isText?it.b:ED.b);
-  $('#eddel').disabled=!it;
+  $('#eddel').disabled=!it;{const ca=$('#copyall');if(ca)ca.disabled=!it||ED.pages.length<2}
   document.querySelectorAll('#edtools .tb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===ED.tool));
   document.querySelectorAll('#edcols .sw').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===(it&&it.c||ED.c)));
   edHost.className='edpages'+(['draw','hl','white','box','place'].includes(ED.tool)?' drawing':'')+(ED.tool==='text'?' t-text':'');
@@ -872,7 +875,7 @@ function dataToBlob(u){const b=atob(u.split(',')[1]),a=new Uint8Array(b.length);
 const today=()=>{const d=new Date();return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()};
 function startPlace(pl,msg){if(!ED.pages.length){say('Open a PDF first.','err');return}if(ED.ta)ED.ta.blur();ED.place=pl;ED.tool='place';ED.sel=null;paintAll();say(msg)}
 function stampClick(e){
-  const b=e.target.closest('.stp');if(!b)return;const k=b.dataset.s;
+  const b=e.target.closest('.stp[data-s]');if(!b)return;const k=b.dataset.s;
   if(k==='sig')openSig();
   else if(k==='text')setTool('text');
   else startPlace({k:'text',text:k==='date'?today():k==='tick'?'✓':'✗',fs:k==='date'?13:22},'Tap the page where it should go.');
@@ -884,8 +887,28 @@ function placeAt(p,pt){
     if(!ED.imgs[pl.s.id]){const bl=dataToBlob(pl.s.url);ED.imgs[pl.s.id]={blob:bl,u:URL.createObjectURL(bl),type:'image/png'}}
     const w=Math.min(150,pg.W*.4),h=w*pl.s.h/pl.s.w;it={id:uid(),p,t:'img',src:pl.s.id,x:pt[0]-w/2,y:pt[1]-h/2,w,h};
   }else{const fs=pl.fs;it={id:uid(),p,t:'text',x:pt[0]-fs*.3,y:pt[1]-fs*.6,text:pl.text,fs,c:ED.c==='#ffffff'?'#231f20':ED.c,serif:false,b:pl.text.length<2}}
-  ED.items.push(it);ED.sel=it.id;ED.tool='select';ED.place=null;paintAll();say('Placed. Drag it to adjust, or pick another item.');
+  ED.items.push(it);ED.sel=it.id;ED.tool='select';ED.place=null;
+  if(cur==='sign'&&opt('sall')==='all'&&ED.pages.length>1){const n=copyToAll(it);paintAll();say(`Placed on all ${n+1} pages.`);return}
+  paintAll();say('Placed. Drag it to adjust, or pick another item.');
 }
+/* Put a copy of an item on every other page, at the same spot relative to the page */
+function copyToAll(it){
+  const src=ED.pages[it.p],b=bbox(it);let n=0;
+  ED.pages.forEach((pg,q)=>{
+    if(q===it.p)return;
+    const c=JSON.parse(JSON.stringify(it));c.id=uid();c.p=q;
+    let nx=b.x/src.W*pg.W,ny=b.y/src.H*pg.H;nx=Math.max(0,Math.min(pg.W-b.w,nx));ny=Math.max(0,Math.min(pg.H-b.h,ny));
+    const dx=nx-b.x,dy=ny-b.y;
+    if(c.t==='ink')c.pts=c.pts.map(q2=>[q2[0]+dx,q2[1]+dy]);else{c.x+=dx;c.y+=dy}
+    ED.items.push(c);n++;
+  });
+  return n;
+}
+$('#opts').addEventListener('click',e=>{
+  if(cur!=='sign'||e.target.id!=='copyall')return;
+  const it=selIt();if(!it){say('Select an item on the page first.','err');return}
+  snap();const n=copyToAll(it);paintAll();say(`Copied to ${n} more pages.`);
+});
 const sigm=$('#sigm'),pad=$('#sigpad');let pctx=null,pdraw=false,pb=null,plast=null,pink='#14110f',mtab='draw';
 function padInit(){const r=pad.getBoundingClientRect(),d=devicePixelRatio||1;pad.width=Math.max(1,Math.round(r.width*d));pad.height=Math.max(1,Math.round(r.height*d));pctx=pad.getContext('2d');pctx.setTransform(d,0,0,d,0,0);pctx.lineCap='round';pctx.lineJoin='round';pctx.lineWidth=2.8;pb=null}
 const pp=e=>{const r=pad.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};

@@ -48,4 +48,4 @@ Folio PDF is a private alternative to online PDF services. Nothing is uploaded t
 [pdf-lib](https://github.com/cantoo-scribe/pdf-lib) · [PDF.js](https://mozilla.github.io/pdf.js/) · [Tesseract.js](https://tesseract.projectnaptha.com/) · [JSZip](https://stuk.github.io/jszip/)
 
 ---
-Made by Rima Saadani
+Made by RS
